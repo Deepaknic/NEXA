@@ -397,6 +397,18 @@ function sendStudentEmail(d, passed) {
     .catch(err => { console.error('EmailJS:', err); el.textContent = `⚠️ आपके ईमेल पर परिणाम नहीं जा सका (${String((err && err.message) || err)})`; });
 }
 
+/* Fallback: agar AJAX (fetch) fail ho jaye (CORS/local file), to normal form-POST hidden iframe se bhejo */
+function fallbackFormPost(payload) {
+  try {
+    let f = document.getElementById('fsFrame');
+    if (!f) { f = document.createElement('iframe'); f.name = 'fsFrame'; f.id = 'fsFrame'; f.style.display = 'none'; document.body.appendChild(f); }
+    const form = document.createElement('form');
+    form.method = 'POST'; form.action = 'https://formsubmit.co/' + EMAIL_TO; form.target = 'fsFrame'; form.acceptCharset = 'UTF-8'; form.style.display = 'none';
+    Object.keys(payload).forEach(k => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = payload[k]; form.appendChild(i); });
+    document.body.appendChild(form); form.submit(); setTimeout(() => form.remove(), 5000);
+    return true;
+  } catch (e) { console.error('Fallback:', e); return false; }
+}
 function sendResultEmail() {
   const d = examData, passed = d.percentage >= 50, status = passed ? 'PASS' : 'FAIL';
   const subject = `CCC Mock Set 1 Exam Result - ${d.name} | ${status} | ${d.percentage}%`;
@@ -434,8 +446,9 @@ function sendResultEmail() {
     if (usedCC) document.getElementById('studentMailStatus').innerHTML = `✅ परिणाम की copy आपके ईमेल <b>${esc(d.email)}</b> पर भी भेज दी गई है (Spam folder भी देखें) / Copy sent to your email.`;
   }).catch(err => {
     console.error('FormSubmit:', err);
+    const fb = fallbackFormPost(payload);
     const body = encodeURIComponent(`Student: ${d.name}\nFather: ${d.father}\nDate: ${d.date}\nCenter: ${d.center}\nScore: ${d.correct}/${d.total} (${d.percentage}%)\nStatus: ${status}\nTime: ${d.timeTaken}`);
-    el.innerHTML = `⚠️ ऑटो-ईमेल नहीं जा सका (${esc((err && err.message) || err)})। <a href="mailto:${EMAIL_TO}?subject=${encodeURIComponent(subject)}&body=${body}">📧 यहाँ क्लिक करके ईमेल करें / Click here to email result</a>`;
+    el.innerHTML = `⚠️ ऑटो-ईमेल का पहला तरीका नहीं चला (${esc((err && err.message) || err)})।${fb ? ' 📨 दूसरे तरीके से भी भेजा गया है — nexainstitute@gmail.com का Inbox/Spam देखें।' : ''} <a href="mailto:${EMAIL_TO}?subject=${encodeURIComponent(subject)}&body=${body}">📧 यहाँ क्लिक करके ईमेल करें / Click here to email result</a>`;
   });
   sendStudentEmail(d, passed);
 }
