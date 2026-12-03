@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CCC Mock Set 6 (Hard) MCQ Exam | NEXA Computer Institute</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#f4f0fa;min-height:100vh}
+.top-header{background:linear-gradient(135deg,#2d1b69,#6a2fb0);color:#fff;text-align:center;padding:30px 20px 22px}
+.institute-tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:5px 18px;border-radius:30px;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:12px;text-transform:uppercase}
+.top-header h1{font-size:32px;font-weight:800}.sub-hindi{font-size:19px;font-weight:600;color:#ffe2cf;margin-top:6px}
+.exam-meta{margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.meta-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:6px 16px;border-radius:30px;font-size:13px;font-weight:600}
+.breadcrumb{margin-top:14px;font-size:14px;color:#d6cdee}.breadcrumb a{color:#d6cdee;text-decoration:none}.breadcrumb .sep{margin:0 10px}
+#gateOverlay{position:fixed;inset:0;background:rgba(30,15,60,.93);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{background:#fff;border-radius:16px;padding:36px;max-width:420px;width:100%;text-align:center}
+.gate-card h2{color:#2d1b69;font-size:22px;margin-bottom:6px}.gate-card p{color:#6b5f85;font-size:14px;margin-bottom:20px}
+.gate-card input{width:100%;padding:13px;border:1.5px solid #d6cdee;border-radius:8px;font-size:16px;text-align:center;letter-spacing:3px;margin-bottom:14px}
+.gate-btn{width:100%;padding:13px;border:none;border-radius:8px;background:#ff6b1a;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.gate-error{color:#c0392b;font-size:14px;font-weight:600;margin-top:10px;display:none}
+.exam-strip{position:sticky;top:0;z-index:500;background:#fff;border-bottom:2px solid #e6def5;display:flex;justify-content:space-between;align-items:center;padding:10px 24px;flex-wrap:wrap;gap:10px}
+.timer-pill{background:#f0e8fd;border:1px solid #d3bdf5;color:#6a2fb0;font-weight:700;padding:8px 18px;border-radius:30px;font-size:16px}
+.timer-pill.warning{background:#fde8e8;border-color:#f5b5b5;color:#c0392b}
+.progress-wrap{flex:1;max-width:420px;height:10px;background:#e6def5;border-radius:6px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ff6b1a,#ffa04d);transition:width .3s}
+.progress-label{font-size:13px;color:#6b5f85;font-weight:600}
+.strip-submit{background:#2d1b69;color:#fff;border:none;padding:9px 20px;border-radius:30px;font-weight:700;cursor:pointer}
+.page-layout{max-width:1400px;margin:0 auto;padding:24px;display:flex;gap:24px;align-items:flex-start}
+.main-col{flex:1;min-width:0}
+.student-card,.q-card{background:#fff;border:1px solid #e0d8f0;border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:0 3px 10px rgba(45,27,105,.07)}
+.student-card h3{color:#2d1b69;font-size:18px;margin-bottom:14px;border-bottom:2px solid #eee8f8;padding-bottom:10px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.form-grid select,.form-grid input{padding:11px 14px;border:1.5px solid #d6cdee;border-radius:8px;font-size:14px;width:100%}
+.q-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.q-number{color:#7a3fd1;font-size:24px;font-weight:800}
+.verified-badge{background:#f0e8fd;color:#7a3fd1;border:1px solid #d3bdf5;padding:6px 16px;border-radius:30px;font-size:14px;font-weight:600}
+.q-text-hindi{font-size:20px;font-weight:700;color:#1a1a2e;line-height:1.6;margin-bottom:20px}
+.opt{display:flex;align-items:center;gap:14px;background:#fff3ea;border:1.5px solid #ffd3b3;border-radius:8px;padding:12px 16px;margin-bottom:10px;cursor:pointer}
+.opt:hover{border-color:#ff6b1a;background:#ffe6d2}
+.opt-letter{width:42px;height:42px;background:#ff6b1a;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex-shrink:0}
+.opt-text{font-size:16px;color:#333;font-weight:600}
+.opt.selected{background:#ff6b1a;border-color:#d9520a}.opt.selected .opt-letter{background:#fff;color:#ff6b1a}.opt.selected .opt-text{color:#fff}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap}
+.nbtn{padding:12px 30px;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
+.nbtn-prev{background:#eee8f8;color:#2d1b69}.nbtn-next{background:#ff6b1a;color:#fff}.nbtn-submit{background:#2d1b69;color:#fff}
+.nbtn:disabled{opacity:.5;cursor:not-allowed}
+.wait-pill{margin:0 0 14px;padding:12px 16px;border-radius:10px;background:#fff3ea;border:1.5px solid #ffd3b3;color:#d9520a;font-weight:700;font-size:15px;text-align:center}
+.wait-pill.ok{background:#e6f7ee;border-color:#a9dfc0;color:#1e7e46}
+.req-note{margin-top:12px;color:#c0392b;font-weight:600;font-size:14px;display:none}
+.hidden{display:none!important}
+.sidebar{width:320px;flex-shrink:0;background:#fff;border:1px solid #e0d8f0;border-radius:12px;overflow:hidden;position:sticky;top:72px}
+.sidebar-head{background:#ff6b1a;color:#fff;text-align:center;padding:13px;font-size:18px;font-weight:800}
+.dots-card{padding:16px}.dots{display:flex;flex-wrap:wrap;gap:6px;max-height:56vh;overflow-y:auto}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid #d6cdee;background:#fff;color:#6b5f85;font-size:11px;font-weight:700;cursor:pointer}
+.dot.answered{background:#ff6b1a;border-color:#ff6b1a;color:#fff}.dot.current{background:#2d1b69;border-color:#2d1b69;color:#fff;transform:scale(1.18)}
+.result-card{background:#fff;border:1px solid #e0d8f0;border-radius:12px;padding:34px;text-align:center;display:none}
+.result-card h2{color:#2d1b69;font-size:30px;margin-bottom:18px}
+.rs-name{font-size:34px;font-weight:800;color:#2d1b69;word-break:break-word}
+.rs-details{margin-top:8px;font-size:14px;color:#6b5f85;font-weight:600;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.rs-details span{background:#f5f1fb;border:1px solid #e2dbf0;padding:5px 14px;border-radius:20px}
+.remark-box{margin:16px auto 6px;max-width:640px;padding:14px 20px;border-radius:10px;font-weight:700;line-height:1.6}
+.remark-pass{background:#e6f7ee;border:1.5px solid #a9dfc0;color:#1e7e46}.remark-fail{background:#fdecea;border:1.5px solid #f2b8b2;color:#b03a2e}
+.email-status{margin-top:12px;font-size:14px;font-weight:600;color:#4d4266}
+.email-status a{color:#6a2fb0}
+.score-circle{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#ff6b1a,#d9520a);color:#fff;font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:16px auto}
+.grade-badge{display:inline-block;padding:6px 22px;border-radius:30px;font-weight:700;margin:8px 0 14px}
+.grade-pass{background:#e6f7ee;color:#1e7e46}.grade-fail{background:#fdecea;color:#b03a2e}
+.export-box{margin-top:18px;padding:18px;background:#fff6ef;border:1px solid #ffd9bf;border-radius:10px}
+.exp-btn{margin:5px;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-weight:700;color:#fff}
+.exp-excel{background:#217346}.exp-pdf{background:#e0245e}.exp-csv{background:#6b5f85}
+.result-actions{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.review-wrap{display:none;margin-top:22px;text-align:left;max-height:450px;overflow-y:auto;border-top:2px solid #eee8f8;padding-top:16px}
+.review-item{padding:14px;margin-bottom:10px;background:#faf8fd;border-radius:8px;border-left:4px solid;font-size:14px}
+.review-item.correct{border-left-color:#ff6b1a}.review-item.incorrect{border-left-color:#e0245e}
+@media(max-width:1024px){.page-layout{flex-direction:column}.sidebar{width:100%;position:static}.dots{max-height:220px}}
+@media(max-width:640px){.top-header h1{font-size:24px}.q-text-hindi{font-size:17px}}
+</style><base target="_blank"></head>
+<body>
+<header class="top-header">
+<div class="institute-tag">🏛️ NEXA Computer Institute</div>
+<h1>💻 CCC — Mock Set 6 (Hard)</h1>
+<div class="sub-hindi">CCC पूर्ण अभ्यास प्रश्न बैंक — सभी टॉपिक मिक्स ऑनलाइन मॉक टेस्ट</div>
+<div class="exam-meta"><span class="meta-pill">📝 100 प्रश्न / Questions</span><span class="meta-pill">⏱️ 60 मिनट / Minutes</span><span class="meta-pill">🎯 पासिंग / Passing: 50%</span><span class="meta-pill">🚫 No Negative Marking</span></div>
+<div class="breadcrumb"><a href="index.html">Home</a><span class="sep">•</span><a href="index.html#courses">Practice Sets</a><span class="sep">•</span><a href="tests.html">MCQs</a><span class="sep">•</span><span style="color:#fff">Mock Set 6</span></div>
+</header>
+
+<div class="exam-strip hidden" id="examStrip">
+<div class="timer-pill" id="timerBox">⏱️ शेष समय / Time Left: <span id="timer">60:00</span></div>
+<div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-label" id="progressLabel">0 / 100 answered</div>
+<button class="strip-submit" onclick="submitQuiz()">✅ जमा करें / Submit</button>
+</div>
+
+<div class="page-layout"><div class="main-col">
+<div class="student-card" id="studentForm"><h3>📝 छात्र विवरण / Student Information</h3>
+<div class="form-grid">
+<input type="text" id="studentName" placeholder="👤 छात्र का नाम / Student Name *">
+<input type="text" id="studentFather" placeholder="👨 पिता का नाम / Father Name *">
+<input type="date" id="examDate">
+<select id="examCenter"><option value="">📍 परीक्षा केंद्र चुनें / Select Exam Center *</option><option value="Farrukhabad">Farrukhabad</option><option value="Kannauj">Kannauj</option></select>
+<input type="email" id="studentEmail" placeholder="📧 ईमेल / Email * (Result पाने के लिए ज़रूरी)">
+</div>
+<div class="req-note" id="reqNote"></div>
+<button class="nbtn nbtn-next" style="margin-top:16px;width:100%" onclick="startExam()">▶️ परीक्षा शुरू करें / Start Exam</button>
+<p style="margin-top:8px;font-size:13px;color:#6b5f85">* ज़रूरी: नाम, पिता का नाम और ईमेल भरे बिना परीक्षा शुरू नहीं होगी। हर प्रश्न पर कम से कम 10 सेकंड रुकना होगा।</p></div>
+<div id="quizSection" class="hidden"><div class="wait-pill" id="waitBox"></div>
+<div id="questionContainer"></div>
+<div class="nav-row">
+<button class="nbtn nbtn-prev" id="prevBtn" onclick="navPrev()">⬅️ पिछला / Previous</button>
+<button class="nbtn nbtn-next" id="nextBtn" onclick="navNext()">अगला / Next ➡️</button>
+<button class="nbtn nbtn-submit hidden" id="submitBtn" onclick="submitQuiz()">✅ जमा करें / Submit</button>
+</div></div>
+<div id="resultSection" class="result-card">
+<h2>🎉 परीक्षा पूर्ण! / Exam Completed!</h2>
+<div><div class="rs-name" id="rsName">—</div><div class="rs-details" id="rsDetails"></div></div>
+<div id="remarkBox" class="remark-box remark-pass"></div>
+<div class="score-circle" id="scoreCircle">0%</div>
+<p style="font-size:19px;color:#4d4266"><span id="scoreText"></span> <span id="percentageText"></span></p>
+<div id="gradeBadge"></div>
+<div style="margin:14px 0;color:#4d4266">
+<p>⏱️ लिया गया समय / Time Taken: <b id="timeTaken">--</b></p>
+<p>✅ सही / Correct: <b id="correctCount">0</b> | ❌ गलत / Wrong: <b id="wrongCount">0</b> | ⏭️ छोड़े / Skipped: <b id="skippedCount">0</b></p></div>
+<div class="export-box"><h3 style="margin-bottom:12px">📊 परिणाम डाउनलोड करें / Export Results</h3>
+<button class="exp-btn exp-excel" onclick="exportToExcel()">📗 Excel</button>
+<button class="exp-btn exp-pdf" onclick="exportToPDF()">📄 Report</button>
+<button class="exp-btn exp-csv" onclick="exportToCSV()">📋 CSV</button></div>
+<div class="email-status" id="emailStatus"></div>
+<div class="email-status" id="studentMailStatus"></div>
+<div class="result-actions">
+<button class="nbtn nbtn-next" onclick="showReview()">🔍 उत्तर समीक्षा / Review Answers</button>
+<button class="nbtn nbtn-prev" onclick="restartQuiz()">🔄 पुनः प्रयास / Retake Exam</button></div>
+<div id="reviewSection" class="review-wrap"><h3 style="text-align:center;margin-bottom:14px">उत्तर समीक्षा / Answer Review</h3><div id="reviewList"></div></div>
+</div></div>
+<aside class="sidebar"><div class="sidebar-head">🔢 प्रश्न सूची / Question Navigator</div>
+<div class="dots-card"><div class="dots" id="questionNav"></div></div></aside>
+</div>
+
+<script>
+/* CCC Mock Set 6 (100 Qs, from NEXA CCC Complete Practice Question Bank). Format: question|correct|wrong1|wrong2|wrong3 - options auto-shuffle */
+const DATA = `What information about a person does a Passport show during foreign travel? / Passport विदेश यात्रा के समय व्यक्ति की क्या जानकारी बताता है?|Identity and citizenship (पहचान और नागरिकता)|Internet Speed (इंटरनेट स्पीड)|E-mail Address (ई-मेल एड्रेस)|Bank Balance (बैंक बैलेंस)
+A circular reference occurs when: / Circular Reference तब होता है जब:|A formula refers to its own cell directly or indirectly (फ़ॉर्मूला सीधे या परोक्ष रूप से अपने ही सेल को संदर्भित करे)|A sheet name is wrong (शीट का नाम गलत हो)|A number is divided by zero (संख्या को शून्य से भाग दिया जाए)|A bracket is missing (कोष्ठक छूट जाए)
+What does Data → Define Range do? / Data → Define Range क्या करता है?|Gives a name to a selected cell range (चुनी हुई सेल रेंज को नाम देता है)|Deletes a range (रेंज हटाता है)|Sorts a range (रेंज सॉर्ट करता है)|Prints a range (रेंज प्रिंट करता है)
+Which Slide Show Settings option allows the show to run on more than one screen? / कौन-सा Slide Show Settings विकल्प एक से अधिक स्क्रीन पर शो चलाता है?|Presentation Mode → Multiple Displays (प्रेजेंटेशन मोड → मल्टीपल डिस्प्ले)|Options (ऑप्शंस)|Loop (लूप)|Range (रेंज)
+What is the result of =MEDIAN(1,3,5,7)? / =MEDIAN(1,3,5,7) का परिणाम क्या होगा?|4|3|16|5
+What is the shortcut key for Manage Template? / Manage Template की Shortcut Key क्या है?|Ctrl + Shift + N|Ctrl + N|Ctrl + Alt + N|Shift + N
+How many types of URL are there? / URL के कितने प्रकार होते हैं?|2 - Absolute and Relative (2 - एब्सोल्यूट और रिलेटिव)|4|3|1
+Which shortcut key opens the Run dialog box? / Run डायलॉग बॉक्स कौन सी शॉर्टकट कुंजी से खुलता है?|Win + R|Win + P|Win + M|Win + D
+What is the shortcut key for Full Screen Mode? / Full Screen Mode की Shortcut Key क्या है?|Ctrl + Shift + J|Ctrl + J|Ctrl + F|Alt + J
+Which of the following is NOT a component of a network? / इनमें से कौन Network का Component नहीं है?|Spreadsheet software (स्प्रेडशीट सॉफ़्टवेयर)|Client (क्लाइंट)|Server (सर्वर)|Protocol (प्रोटोकॉल)
+What does the =TODAY() function return? / =TODAY() फ़ंक्शन क्या लौटाता है?|The current system date (सिस्टम की वर्तमान तारीख)|A fixed date 1/1/1900 (निश्चित तारीख 1/1/1900)|The current date and time (वर्तमान तारीख और समय दोनों)|The current time only (केवल वर्तमान समय)
+What does the HLOOKUP function do? / HLOOKUP फ़ंक्शन क्या करता है?|Searches the first row of a table and returns a value from a row below (तालिका की पहली पंक्ति में खोजकर नीचे की किसी पंक्ति से मान लौटाता है)|Searches the first column of a table (तालिका के पहले कॉलम में खोजता है)|Counts the rows (पंक्तियाँ गिनता है)|Hides a row (पंक्ति छिपाता है)
+Turnaround time is: / टर्नअराउंड समय (Turnaround Time) क्या है?|Time from submission to completion of a process (प्रोसेस के सबमिट होने से पूर्ण होने तक का समय)|Memory access time (मेमोरी पहुँच समय)|CPU idle time (CPU निष्क्रिय समय)|Time to type a command (कमांड टाइप करने का समय)
+Where do we store our personal, official and banking information in today's Digital age? / आज के Digital युग में हम अपनी Personal, Official और Banking Information कहाँ Store करते हैं?|As data on computers and other devices (Computer तथा अन्य Devices पर Data के रूप में)|Only in paper files (केवल Paper File में)|Only in a locker (केवल Locker में)|Only in a diary (केवल Diary में)
+How do you jump to a specific slide during a slide show? / स्लाइड शो में किसी विशेष स्लाइड पर कैसे जाएँ?|Type the slide number and press Enter (स्लाइड नंबर टाइप करके Enter)|Press Ctrl + Q (Ctrl + Q दबाएं)|Press F5 twice (F5 दो बार दबाएं)|Press W (W दबाएं)
+What is the shortcut key for Center Alignment? / Center Alignment की Shortcut Key क्या है?|Ctrl + E|Ctrl + L|Ctrl + J|Ctrl + R
+Shortcut key for Italic: / Italic की शॉर्टकट कुंजी:|Ctrl + I|Ctrl + T|Ctrl + B|Ctrl + U
+If a number is too wide for the column width, what appears in the cell? / यदि संख्या कॉलम की चौड़ाई से बड़ी हो, तो सेल में क्या दिखता है?|###|#VALUE!|Err:509|#REF!
+Which of the following is a search engine? / इनमें से कौन Search Engine है?|Google (गूगल)|MS Paint (एमएस पेंट)|Calculator (कैलकुलेटर)|Notepad (नोटपैड)
+What does AutoFilter add to the header row? / AutoFilter हेडर पंक्ति में क्या जोड़ता है?|Drop-down arrows to filter the data (डेटा फ़िल्टर करने के ड्रॉपडाउन तीर)|A password (पासवर्ड)|A new sheet (नई शीट)|A chart (चार्ट)
+Shortcut key for Bold: / Bold की शॉर्टकट कुंजी:|Ctrl + B|Ctrl + U|Ctrl + L|Ctrl + I
+Which of the following is NOT an operating system? / निम्नलिखित में से ऑपरेटिंग सिस्टम नहीं है?|MS Word (एमएस वर्ड)|Ubuntu (उबंटू)|Linux (लिनक्स)|Windows (विंडोज़)
+What is the result of =PROPER("nexa computer")? / =PROPER("nexa computer") का परिणाम क्या होगा?|Nexa Computer|Nexa computer|nexa computer|NEXA COMPUTER
+Shortcut key to start the Slide Show from the first slide: / स्लाइड शो पहली स्लाइड से शुरू करने की शॉर्टकट कुंजी:|F5|F4|F7|F11
+Fragmentation in memory means: / मेमोरी में फ्रैगमेंटेशन का अर्थ है:|Wastage of memory space in small unusable pieces (छोटे अनुपयोगी टुकड़ों में मेमोरी स्थान की बर्बादी)|Extra memory added (अतिरिक्त मेमोरी जुड़ना)|Memory upgrade (मेमोरी अपग्रेड)|Fast memory access (तेज़ मेमोरी पहुँच की बर्बादी)
+What is the shortcut key to apply Italic? / Italic करने की Shortcut Key क्या है?|Ctrl + I|Ctrl + U|Ctrl + B|Ctrl + J
+How can you quickly set the optimal width of a column? / कॉलम की Optimal Width जल्दी से कैसे सेट करें?|Double-click on the column border in the header (हेडर में कॉलम की सीमा-रेखा पर डबल-क्लिक करें)|Press Ctrl + W (Ctrl + W दबाएँ)|Press F9 (F9 दबाएँ)|Right-click on the sheet tab (शीट टैब पर राइट-क्लिक करें)
+The shortcut key to cut selected items is: / चुनी गई वस्तुओं को कट करने की शॉर्टकट कुंजी है:|Ctrl + X|Ctrl + Z|Ctrl + C|Ctrl + D
+Which view shows all slides as small thumbnails to rearrange them easily? / कौन-सा व्यू सभी स्लाइड छोटे थंबनेल में दिखाकर क्रम बदलने देता है?|Slide Sorter view (स्लाइड सॉर्टर व्यू)|Notes view (नोट्स व्यू)|Normal view (नॉर्मल व्यू)|Outline view (आउटलाइन व्यू)
+Maximum number of columns in a sheet (LibreOffice 7.4 and later) is: / LibreOffice 7.4 और उसके बाद एक शीट में अधिकतम स्तंभ होते हैं:|16,384|65,536|1,024|256
+An IPv4 address has how many parts (octets)? / IPv4 Address में कितने भाग होते हैं?|4|8|2|6
+Which of the following is NOT a search engine? / इनमें से कौन Search Engine नहीं है?|Mozilla Firefox (मोज़िला फ़ायरफ़ॉक्स)|Bing (बिंग)|Yahoo (याहू)|Google (गूगल)
+Which key is used to edit text (enter text edit mode) in Impress? / Impress में टेक्स्ट एडिट करने की कुंजी कौन-सी है?|F2|F1|F5|F4
+What is the result of =LEN("Calc Sheet")? / =LEN("Calc Sheet") का परिणाम क्या होगा?|10|4|11|9
+Shortcut key to exit LibreOffice completely: / पूरे LibreOffice से बाहर निकलने की शॉर्टकट कुंजी:|Ctrl + Q|Ctrl + E|Ctrl + X|Ctrl + W
+What is the correct difference between a Debit Card and a Credit Card? / Debit Card और Credit Card में सही अंतर कौन-सा है?|Debit uses your own money, Credit uses the bank's money (borrowed) (Debit में अपना पैसा, Credit में Bank का पैसा (उधार) Use होता है)|Both give only cash (दोनों में केवल Cash मिलता है)|Debit uses the bank's money, Credit your own money (Debit में Bank का पैसा, Credit में अपना पैसा)|Both use the bank's money (दोनों में Bank का पैसा)
+The commonly used file system in Linux is: / लिनक्स में सामान्यतः प्रयुक्त फाइल सिस्टम है:|ext4|FAT32|NTFS|HFS+
+What is the result of =500/10/2? / =500/10/2 का परिणाम क्या होगा?|25|10|250|100
+Which statement about the upper and lower limit of NEFT is correct? / NEFT की Upper और Lower Limit के बारे में सही कथन कौन-सा है?|NEFT has no upper or lower limit (NEFT की कोई Upper या Lower Limit नहीं होती)|Minimum ₹2 Lakh (न्यूनतम ₹2 लाख)|Maximum ₹1 Lakh (अधिकतम ₹1 लाख)|Minimum ₹5 Lakh (न्यूनतम ₹5 लाख)
+The "Automatic Preview" checkbox in the transition panel: / ट्रांज़िशन पैनल का "Automatic Preview" चेकबॉक्स:|Shows a preview of the effect as soon as you select it (प्रभाव चुनते ही उसका पूर्वावलोकन दिखाता है)|Prints the slide (स्लाइड प्रिंट करता है)|Plays music (संगीत चलाता है)|Deletes the effect (प्रभाव हटाता है)
+What is the minimum age to open an account on Facebook? / Facebook पर Account Open करने की Minimum Age कितनी है?|13 years (13 वर्ष)|21 years (21 वर्ष)|18 years (18 वर्ष)|10 years (10 वर्ष)
+The shortcut key to select all items/text is: / सभी वस्तुओं/टेक्स्ट को चुनने की शॉर्टकट कुंजी है:|Ctrl + A|Ctrl + S|Ctrl + O|Ctrl + E
+Which is an example of AI in Gaming? / Gaming में AI का उदाहरण कौन-सा है?|AI opponent in games like chess (Chess जैसे Games में AI Opponent)|File Delete (फ़ाइल डिलीट)|Pen Drive Copy (पेन ड्राइव कॉपी)|Email Send (ईमेल सेंड)
+What is the result of =LOWER("CCC EXAM")? / =LOWER("CCC EXAM") का परिणाम क्या होगा?|ccc exam|Ccc Exam|cccexam|CCC EXAM
+Which E-Governance model lets citizens connect directly with the Government and receive services? / नागरिक Government से सीधे जुड़कर अपनी बात Government तक पहुँचा सकते हैं और सेवाएँ पा सकते हैं, यह कौन-सी E-Governance है?|G2C|G2G|G2B|G2E
+Shortcut key to apply Percent format: / Percent फ़ॉर्मेट लगाने की शॉर्टकट कुंजी:|Ctrl + Shift + 5|Ctrl + Shift + 1|Ctrl + Shift + 3|Ctrl + Shift + 4
+Shortcut key to open an existing presentation: / पहले से बनी प्रेजेंटेशन खोलने की शॉर्टकट कुंजी:|Ctrl + O|Alt + O|Ctrl + P|Ctrl + N
+Through which devices can the UMANG service be accessed? / UMANG Service किन Devices के माध्यम से Access की जा सकती है?|Smartphone, Feature Phone, Tablet and Desktop (स्मार्टफोन, फीचर फोन, टैबलेट और डेस्कटॉप)|Only projector (केवल Projector)|Only printer (केवल Printer)|Only scanner (केवल Scanner)
+What is the full form of ORS under eHospital? / eHospital के अंतर्गत ORS का Full Form क्या है?|Online Registration System (ऑनलाइन रजिस्ट्रेशन सिस्टम)|Online Reservation System (ऑनलाइन रिज़र्वेशन सिस्टम)|Online Record System (ऑनलाइन रिकॉर्ड सिस्टम)|Open Registration Service (ओपन रजिस्ट्रेशन सर्विस)
+What is the shortcut key to insert a Comment? / Comment Insert करने की Shortcut Key क्या है?|Ctrl + Alt + C|Alt + C|Ctrl + Shift + C|Ctrl + C
+What does Slide → Hide Slide do? / Slide → Hide Slide क्या करता है?|The slide stays in the file but is skipped in the show (स्लाइड फ़ाइल में रहती है पर शो में नहीं दिखती)|Deletes the slide (स्लाइड हटाता है)|Locks the slide (स्लाइड लॉक करता है)|Prints it only (केवल प्रिंट करता है)
+A Slide Transition is: / Slide Transition क्या है?|The effect shown when one slide changes to the next (एक स्लाइड से अगली स्लाइड में बदलते समय दिखने वाला प्रभाव)|A sound file (साउंड फ़ाइल)|A print option (प्रिंट विकल्प)|A table style (टेबल स्टाइल)
+Which of the following is an advanced feature of Impress? / इनमें से कौन Impress की एडवांस सुविधा है?|Custom Animation and Slide Transition (कस्टम एनिमेशन और स्लाइड ट्रांज़िशन)|Mail Merge (मेल मर्ज)|AutoSum (ऑटोसम)|Pivot Table and Slide Transition (पिवट टेबल और स्लाइड ट्रांज़िशन)
+UEFI is: / UEFI क्या है:|A modern replacement for BIOS firmware (BIOS फर्मवेयर का आधुनिक विकल्प)|A type of RAM (RAM का प्रकार)|An antivirus (एंटीवायरस)|A web browser (वेब ब्राउज़र)
+Multiprocessing refers to: / मल्टीप्रोसेसिंग का अर्थ है:|Two or more CPUs working together in one system (एक सिस्टम में दो या अधिक CPU एक साथ कार्य)|One program, many computers (एक प्रोग्राम, कई कंप्यूटर साथ कार्य)|One CPU running many programs (एक CPU पर कई प्रोग्राम)|Many users, one CPU (कई उपयोगकर्ता, एक CPU)
+What is RPA? / RPA क्या है?|An automated software tool that creates software robots to do repetitive tasks (Automated Software Tool जिससे Software Robots बनते हैं जो Repetitive कार्य करते हैं)|A social media site (एक Social Media Site)|A physical robot hardware (एक Physical Robot Hardware)|A printer (एक Printer)
+Speaker notes added to a slide are: / स्लाइड में जोड़े गए स्पीकर नोट्स:|Not shown on the slide during the slide show (स्लाइड शो में दर्शकों को नहीं दिखते)|Deleted on save (सेव करने पर हट जाते हैं)|Printed on the slide itself (स्लाइड पर ही छपते हैं)|Visible to the audience during the show (शो के दौरान दर्शकों को दिखते हैं)
+What is the Default Line Spacing in LibreOffice Writer? / LibreOffice Writer में Default Line Spacing कितनी होती है?|1|0.5|1.5|2
+How many languages does LibreOffice support in total? / LibreOffice कुल कितनी Languages को Support करता है?|115|200|75|50
+How many digits does a Debit/Credit Card number have? / Debit/Credit Card पर Card Number कितने अंकों का होता है?|16 digits (16 अंक)|10 digits (10 अंक)|20 digits (20 अंक)|12 digits (12 अंक)
+What is the maximum length of a file name in Windows? / विंडोज़ में फाइल नाम की अधिकतम लंबाई कितनी होती है?|255 characters (255 अक्षर)|1000 characters (1000 अक्षर)|8 characters (8 अक्षर)|11 characters (11 अक्षर)
+What does Wrap Text do? / Wrap Text क्या करता है?|Shows long text on multiple lines within the cell (लंबे टेक्स्ट को सेल में कई लाइनों में दिखाता है)|Hides the text (टेक्स्ट छिपाता है)|Shrinks the font to 1 pt (फ़ॉन्ट को 1 pt कर देता है)|Deletes extra text (अतिरिक्त टेक्स्ट हटाता है)
+Which of the following is NOT an operating system? / निम्नलिखित में से कौन ऑपरेटिंग सिस्टम नहीं है?|Oracle (ओरेकल)|Android (एंड्रॉइड)|Windows (विंडोज़)|Linux (लिनक्स)
+What is Semi-Structured Data? / Semi-Structured Data क्या है?|A mix of structured and unstructured, like web pages and XML/JSON files (Structured और Unstructured का मिश्रण, जैसे Web Pages और XML/JSON Files)|Only audio files (केवल Audio Files)|Only database (केवल Database)|Only image files (केवल Image Files)
+How many ways are given in the chapter for Securing a PC in total? / Securing PC के लिए Chapter में कुल कितने तरीके बताए गए हैं?|8|12|3|5
+Which of the following Data does NOT come under Cyber Security protection? / नीचे में से कौन-सा Data, Cyber Security की सुरक्षा के अंतर्गत नहीं आता?|Public weather information (Weather की Public जानकारी)|Personal Data (पर्सनल डेटा)|Intellectual Data (इंटेलेक्चुअल डेटा)|Banking Data (बैंकिंग डेटा)
+Which of the following is the strongest password practice? / निम्नलिखित में से सबसे मज़बूत पासवर्ड अभ्यास कौन सा है?|Using a mix of letters, numbers and symbols (अक्षरों, संख्याओं और प्रतीकों का मिश्रण)|Using 123456 (123456 का उपयोग)|Using your birthdate (अपनी जन्मतिथि)|Using your name (अपना नाम)
+What is the Minimum Zoom in LibreOffice Writer? / LibreOffice Writer में Minimum Zoom कितना होता है?|20%|10%|25%|50%
+Which Programming Languages are used for AI? / AI के लिए उपयोग होने वाली Programming Languages कौन-सी हैं?|LISP, R, Python, Java, Prolog|SMTP, POP3, IMAP|HTML, CSS only (केवल HTML, CSS)|Word, Excel, Paint
+What is the shortcut key for Save As? / Save As की शॉर्टकट कुंजी है:|Ctrl + Shift + S|Ctrl + A|Ctrl + S|Ctrl + Shift + F
+Which shortcut key opens the Settings app in Windows 10/11? / विंडोज़ 10/11 में Settings ऐप कौन सी कुंजी से खुलती है?|Win + I|Win + E|Win + R|Win + L
+What does the VLOOKUP function do? / VLOOKUP फ़ंक्शन क्या करता है?|Searches the first column of a table and returns a value from another column of the same row (तालिका के पहले कॉलम में खोजकर उसी पंक्ति के दूसरे कॉलम से मान लौटाता है)|Searches the first row of a table (तालिका की पहली पंक्ति में खोजता है)|Sorts a column (कॉलम सॉर्ट करता है)|Adds the values of a column (कॉलम के मान जोड़ता है)
+What is a Trojan Horse? / Trojan Horse क्या है?|A malicious program that pretends to be useful software and deceives (एक Malicious Program, जो खुद को Useful Software जैसा दिखाकर धोखा देता है)|An antivirus software (एक Antivirus Software)|An operating system (एक Operating System)|A backup tool (एक Backup Tool)
+In VLOOKUP, which value of the last argument (Sorted) gives an exact match? / VLOOKUP में अंतिम तर्क (Sorted) का कौन सा मान Exact Match देता है?|0 (FALSE)|1 (TRUE)|2|-1
+Pressing Ctrl + End takes the cursor to: / Ctrl + End दबाने पर कर्सर कहाँ जाता है?|The last cell that contains data (डेटा वाला अंतिम सेल)|Cell A1 (सेल A1)|The next sheet (अगली शीट)|The first row (पहली पंक्ति)
+How long is Internet Banking available? / Internet Banking कितने समय उपलब्ध रहती है?|24*7 (चौबीसों घंटे)|Only 10 AM to 4 PM (केवल 10 AM से 4 PM)|Only 15 days a month (केवल महीने में 15 दिन)|Only on working days (केवल Working Days में)
+What is the shortcut key to open the Run Dialog Box? / Run Dialog Box खोलने की Shortcut Key क्या है?|Window + R|Window + E|Window + L|Window + D
+Which protocol is used to upload and download files? / File Upload और Download के लिए कौन-सा Protocol प्रयोग होता है?|FTP|SMTP|Telnet|POP3
+According to this chapter, what is the time limit of an OTP? / इस Chapter के अनुसार OTP की समय सीमा कितनी होती है?|Up to 10 minutes (10 Minute तक)|1 Week (1 सप्ताह)|1 Day (1 दिन)|1 Hour (1 घंटा)
+The default port number of HTTP is: / HTTP का Default Port Number क्या है?|80|21|443|25
+Which code is dialled to see the IMEI number of a mobile? / Mobile का IMEI Number देखने के लिए कौन-सा Code Dial करते हैं?|*#06#|*#07#|*#60#|#*06*
+Pressing F4 while editing a cell reference inside a formula: / फ़ॉर्मूला में सेल रेफ़रेंस एडिट करते समय F4 दबाने से:|Cycles between relative, absolute and mixed references (रिलेटिव, एब्सोल्यूट और मिक्स्ड रेफ़रेंस बदलते रहते हैं)|Opens Find & Replace (Find & Replace खुलता है)|Deletes the formula (फ़ॉर्मूला हट जाता है)|Saves the file (फ़ाइल सेव होती है)
+What is entered to sign up in DigiLocker? / DigiLocker में Sign-up के लिए क्या डालना होता है?|Aadhaar Number and the OTP sent to the linked mobile number (Adhar Number और उससे जुड़े Mobile Number पर आया OTP)|Only PAN Card Number (केवल PAN Card Number)|Only Passport Number (केवल Passport Number)|Only E-mail Address (केवल E-mail Address)
+Which of the following is NOT an item of the Insert menu in Impress? / इनमें से कौन Impress के Insert मेन्यू का आइटम नहीं है?|Pivot Table (पिवट टेबल)|Hyperlink (हाइपरलिंक)|Table (टेबल)|Chart (चार्ट)
+What is the shortcut key to apply Numbering? / Numbering लगाने की Shortcut Key क्या है?|F12|F11|Ctrl + F12|Shift + F12
+The border line of a shape (colour, width, style) is set from: / शेप की बॉर्डर लाइन (रंग, मोटाई, स्टाइल) कहाँ से सेट होती है?|Format → Line (फ़ॉर्मेट → लाइन)|Slide → Line (स्लाइड → लाइन)|Insert → Line (इन्सर्ट → लाइन)|Format → Page (फ़ॉर्मेट → पेज)
+Shortcut key to select an entire column: / पूरे Column को Select करने की शॉर्टकट कुंजी:|Ctrl + Space|Shift + Space|Alt + Space|Ctrl + A
+Which of the following is a CPU scheduling algorithm? / निम्नलिखित में से कौन CPU शेड्यूलिंग एल्गोरिथम है?|All of the above (उपर्युक्त सभी)|Round Robin (राउंड रॉबिन)|FCFS (एफसीएफएस)|SJF (एसजेएफ)
+What is the maximum number of members that can be added to a Telegram Group? / Telegram Group में अधिकतम कितने Members को Add किया जा सकता है?|200,000|256|500|1,000
+How many bits does Unicode have? / यूनिकोड (Unicode) में कितने बिट होते हैं?|16|7|8|4
+What is the result of =OR(5>10,3<4)? / =OR(5>10,3<4) का परिणाम क्या होगा?|TRUE|Error (एरर)|5|FALSE
+To save a Calc file in Microsoft Excel format, in Save As choose the file type: / Calc फ़ाइल को Microsoft Excel फ़ॉर्मेट में सेव करने के लिए Save As में कौन सा फ़ाइल टाइप चुनें?|Excel 2007-365 (.xlsx)|ODF Spreadsheet (.ods)|Text CSV (.csv)|HTML Document (.html)
+The shortcut key to redo an action is: / कार्य को दोहराने (Redo) की शॉर्टकट कुंजी है:|Ctrl + Y|Ctrl + N|Ctrl + R|Ctrl + G
+By default, how are text and numbers aligned in a cell? / By Default सेल में टेक्स्ट और संख्याएँ कैसे align होती हैं?|Text left, numbers right (टेक्स्ट बाएँ, संख्याएँ दाएँ)|Text right, numbers left (टेक्स्ट दाएँ, संख्याएँ बाएँ)|Both centred (दोनों बीच में)|Both left (दोनों बाएँ)
+Phishing is: / फिशिंग (Phishing) क्या है:|A fraudulent attempt to steal sensitive info via fake emails/websites (नकली ई-मेल/वेबसाइट से संवेदनशील जानकारी चुराने का धोखाधड़ी प्रयास)|Catching fish online (ऑनलाइन मछली पकड़ना)|A backup method (बैकअप विधि)|A cooking website (खाना पकाने की वेबसाइट)
+What is the Internet? / Internet क्या है?|A worldwide network of interconnected computer networks (आपस में जुड़े Networks का विश्वव्यापी जाल)|A word processing software (Word Processing Software)|A single large computer (एक बहुत बड़ा Computer)|A type of printer (एक प्रकार का Printer)
+What is the shortcut key to open an existing file? / पहले से बनी File को Open करने की Shortcut Key क्या है?|Ctrl + O|Ctrl + K|Ctrl + E|Ctrl + N
+The "Add Decimal Place" button: / "Add Decimal Place" बटन क्या करता है?|Increases the digits shown after the decimal point (दशमलव के बाद दिखने वाले अंक बढ़ाता है)|Adds a new row (नई पंक्ति जोड़ता है)|Rounds to a whole number (पूर्ण संख्या में राउंड करता है)|Adds a new sheet (नई शीट जोड़ता है)
+Shortcut key to Left-align text: / टेक्स्ट को Left align करने की शॉर्टकट कुंजी:|Ctrl + L|Ctrl + E|Ctrl + K|Ctrl + R
+Which tier of ISP lays undersea cables between countries? / देशों के बीच समुद्र के नीचे Cable बिछाने वाला ISP कौन-सा Tier है?|Tier 1 (टियर 1)|Tier 2 (टियर 2)|None (कोई नहीं)|Tier 3 (टियर 3)`;
+const RAW = DATA.split('\n').map(l => l.split('|'));
+const questions = RAW.map(r => {
+  const opts = r.slice(1).map((t, i) => ({ t, c: i === 0 }));
+  for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+  return { qhi: r[0], options: opts.map(o => o.t), correct: opts.findIndex(o => o.c) };
+});
+// Questions ka order bhi shuffle (har student ko alag order)
+for (let i = questions.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [questions[i], questions[j]] = [questions[j], questions[i]]; }
+
+const EXAM_DURATION = 3600, EMAIL_TO = "nexainstitute@gmail.com", EXAM_TITLE = "CCC Mock Set 6";
+/* ===== NEXA details used in the student's result email (edit here) ===== */
+const INSTITUTE = {
+  name: "NEXA Computer Institute",
+  director: "Deepak Kumar",
+  mobile: "7696566162",
+  email: "nexainstitute@gmail.com",
+  website: "https://nexainstitute.co.in",
+  address: "NEXA Building, near Police Station, Maudarwaja, Farrukhabad / Samdhan, Kannauj",
+  tagline: "CCC (NIELIT) Course, Practice Tests & Computer Training"
+};
+let currentQuestion = 0, userAnswers = new Array(questions.length).fill(-1), timerInterval, timeRemaining = EXAM_DURATION, examData = {};
+const MIN_SEC = 10, spent = new Array(questions.length).fill(0); let maxReached = 0, pendingAdvance = -1;
+
+document.getElementById('examDate').valueAsDate = new Date();
+function startExam() {
+  const g = id => document.getElementById(id).value.trim(), note = document.getElementById('reqNote');
+  let err = '';
+  if (!g('studentName')) err = 'कृपया छात्र का नाम दर्ज करें / Please enter Student Name.';
+  else if (!g('studentFather')) err = 'कृपया पिता का नाम दर्ज करें / Please enter Father Name.';
+  else if (!g('examCenter')) err = 'कृपया परीक्षा केंद्र चुनें / Please select Exam Center.';
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('studentEmail'))) err = 'कृपया सही ईमेल दर्ज करें / Please enter a valid Email.';
+  if (err) { note.textContent = '❌ ' + err; note.style.display = 'block'; return; }
+  document.getElementById('studentForm').style.display = 'none';
+  document.getElementById('quizSection').classList.remove('hidden');
+  document.getElementById('examStrip').classList.remove('hidden');
+  init();
+}
+function canForward() { return spent[currentQuestion] >= MIN_SEC; }
+function updateLock() {
+  const left = Math.max(0, MIN_SEC - spent[currentQuestion]), nb = document.getElementById('nextBtn'), wb = document.getElementById('waitBox'), last = currentQuestion === questions.length - 1;
+  nb.disabled = left > 0; nb.textContent = left > 0 ? `⏳ ${left}s` : 'अगला / Next ➡️';
+  if (last) { wb.style.display = 'none'; return; }
+  wb.style.display = 'block'; wb.classList.toggle('ok', left === 0);
+  if (left > 0) wb.innerHTML = `⏳ <span style="font-size:22px">${left}</span> सेकंड / sec — ` + (pendingAdvance === currentQuestion ? 'उत्तर चुन लिया, समय पूरा होते ही अपने-आप अगले प्रश्न पर चले जाएंगे / Auto-moving to next question when timer ends' : 'कम से कम 10 सेकंड रुकें, फिर अगला प्रश्न / Wait 10s for next question');
+  else wb.textContent = '✅ अब आप अगले प्रश्न पर जा सकते हैं / You can go to the next question';
+}
+function goTo(i) { showQuestion(i); scrollToTop(); }
+function init() { showQuestion(0); startTimer(); }
+function renderQuestionNav() {
+  const nav = document.getElementById('questionNav'); nav.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (userAnswers[i] !== -1 ? ' answered' : '') + (i === currentQuestion ? ' current' : '');
+    d.textContent = i + 1; d.onclick = () => goTo(i); nav.appendChild(d);
+  });
+}
+function scrollToTop() { window.scrollTo({ top: document.getElementById('examStrip').offsetTop, behavior: 'smooth' }); }
+function showQuestion(index) {
+  if (pendingAdvance !== index) pendingAdvance = -1;
+  currentQuestion = index; const q = questions[index]; let h = '';
+  q.options.forEach((o, i) => { h += `<div class="opt ${userAnswers[index] === i ? 'selected' : ''}" onclick="selectOption(${i})"><span class="opt-letter">${String.fromCharCode(65 + i)}</span><span class="opt-text">${o.replace(/</g, '&lt;')}</span></div>`; });
+  document.getElementById('questionContainer').innerHTML = `<div class="q-card"><div class="q-top"><span class="q-number">प्रश्न / Question: ${index + 1} <span style="font-size:15px;color:#6b5f85;font-weight:600">of / में से ${questions.length}</span></span><span class="verified-badge">✓ Verified by Expert</span></div><div class="q-text-hindi">${q.qhi}</div>${h}</div>`;
+  document.getElementById('prevBtn').style.display = index === 0 ? 'none' : 'inline-block';
+  document.getElementById('nextBtn').style.display = index === questions.length - 1 ? 'none' : 'inline-block';
+  document.getElementById('submitBtn').classList.toggle('hidden', index !== questions.length - 1);
+  maxReached = Math.max(maxReached, index);
+  renderQuestionNav(); updateProgress(); updateLock();
+}
+function selectOption(i) {
+  userAnswers[currentQuestion] = i;
+  const last = currentQuestion === questions.length - 1;
+  pendingAdvance = (!last && !canForward()) ? currentQuestion : -1;
+  showQuestion(currentQuestion);
+  if (!last && canForward()) setTimeout(() => { if (canForward() && pendingAdvance === -1) { showQuestion(currentQuestion + 1); scrollToTop(); } }, 400);
+}
+function navNext() { if (currentQuestion < questions.length - 1 && canForward()) { showQuestion(currentQuestion + 1); scrollToTop(); } }
+function navPrev() { if (currentQuestion > 0) { showQuestion(currentQuestion - 1); scrollToTop(); } }
+function updateProgress() {
+  const a = userAnswers.filter(x => x !== -1).length;
+  document.getElementById('progressFill').style.width = (a / questions.length * 100) + '%';
+  document.getElementById('progressLabel').textContent = `${a} / ${questions.length} answered`;
+}
+function startTimer() {
+  timerInterval = setInterval(() => {
+    spent[currentQuestion]++;
+    if (pendingAdvance === currentQuestion && canForward() && currentQuestion < questions.length - 1) { pendingAdvance = -1; showQuestion(currentQuestion + 1); scrollToTop(); } else updateLock();
+    timeRemaining--; const m = Math.floor(timeRemaining / 60), s = timeRemaining % 60;
+    document.getElementById('timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    if (timeRemaining <= 300) document.getElementById('timerBox').classList.add('warning');
+    if (timeRemaining <= 0) { clearInterval(timerInterval); submitQuiz(true); }
+  }, 1000);
+}
+function formatTime(s) { return `${Math.floor(s / 60)}m ${s % 60}s`; }
+function submitQuiz(auto) {
+  clearInterval(timerInterval);
+  const em = document.getElementById('studentEmail').value.trim();
+  if (!auto && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { alert('कृपया ऊपर Student Information में सही ईमेल दर्ज करें, ताकि परिणाम आपको मिल सके।\nPlease enter a valid email in Student Information to receive your result.'); window.scrollTo({ top: 0, behavior: 'smooth' }); document.getElementById('studentEmail').focus(); startTimer(); return; }
+  const un = userAnswers.filter(a => a === -1).length;
+  if (!auto && un > 0 && timeRemaining > 0 && !confirm(`आपने ${un} प्रश्न छोड़े हैं। क्या आप सबमिट करना चाहते हैं?\nYou have skipped ${un} questions. Submit anyway?`)) { startTimer(); return; }
+  let correct = 0, wrong = 0, skipped = 0;
+  userAnswers.forEach((a, i) => { if (a === -1) skipped++; else if (a === questions[i].correct) correct++; else wrong++; });
+  const percentage = Math.round(correct / questions.length * 100), timeTaken = formatTime(EXAM_DURATION - timeRemaining), v = id => document.getElementById(id).value;
+  examData = { name: v('studentName') || 'Unknown', father: v('studentFather') || 'N/A', date: v('examDate') || new Date().toISOString().split('T')[0], center: v('examCenter') || 'N/A', email: v('studentEmail').trim() || 'N/A', correct, wrong, skipped, total: questions.length, percentage, timeTaken,
+    answers: userAnswers.map((a, i) => ({ qhi: questions[i].qhi, userAns: a === -1 ? 'Skipped' : questions[i].options[a], correctAns: questions[i].options[questions[i].correct], isCorrect: a === questions[i].correct })) };
+  ['quizSection', 'studentForm', 'examStrip'].forEach(id => document.getElementById(id).style.display = 'none');
+  document.getElementById('resultSection').style.display = 'block';
+  document.getElementById('rsName').textContent = '👤 ' + examData.name;
+  document.getElementById('rsDetails').innerHTML = `<span>👨 ${esc(examData.father)}</span><span>📍 ${esc(examData.center)}</span><span>📅 ${esc(examData.date)}</span>`;
+  const pass = Math.ceil(questions.length * 0.5), need = pass - correct, rb = document.getElementById('remarkBox');
+  if (percentage >= 50) { rb.className = 'remark-box remark-pass'; rb.innerHTML = `✅ बधाई हो! आप पास हो गए हैं। / Congratulations! You have PASSED. (Passing marks: ${pass}/${questions.length})`; }
+  else { rb.className = 'remark-box remark-fail'; rb.innerHTML = `❌ अनुत्तीर्ण / FAIL — पास होने के लिए आपको <b>${need} अंक और</b> चाहिए थे<br>You needed <b>${need} more mark${need === 1 ? '' : 's'}</b> to pass (${pass}/${questions.length} required).`; }
+  sendResultEmail();
+  document.getElementById('scoreCircle').textContent = percentage + '%';
+  document.getElementById('scoreText').textContent = `You scored ${correct} out of ${questions.length}`;
+  document.getElementById('percentageText').textContent = `(${percentage}%)`;
+  document.getElementById('timeTaken').textContent = timeTaken;
+  document.getElementById('correctCount').textContent = correct; document.getElementById('wrongCount').textContent = wrong; document.getElementById('skippedCount').textContent = skipped;
+  let grade, cls = 'grade-pass';
+  if (percentage >= 90) grade = 'A+ (उत्कृष्ट / Excellent)'; else if (percentage >= 80) grade = 'A (बहुत अच्छा / Very Good)'; else if (percentage >= 70) grade = 'B (अच्छा / Good)'; else if (percentage >= 60) grade = 'C (औसत / Average)'; else if (percentage >= 50) grade = 'D (उत्तीर्ण / Pass)'; else { grade = 'F (अनुत्तीर्ण / Fail) — 50% आवश्यक'; cls = 'grade-fail'; }
+  document.getElementById('gradeBadge').innerHTML = `<span class="grade-badge ${cls}">${grade}</span>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showReview() {
+  const s = document.getElementById('reviewSection');
+  if (s.style.display === 'block') { s.style.display = 'none'; return; }
+  s.style.display = 'block';
+  document.getElementById('reviewList').innerHTML = examData.answers.map((it, i) => `<div class="review-item ${it.isCorrect ? 'correct' : 'incorrect'}"><strong>Q${i + 1}: ${it.qhi}</strong><br><span style="color:${it.isCorrect ? 'green' : 'red'}">${it.isCorrect ? '✅' : '❌'} आपका उत्तर / Your Answer: ${it.userAns.replace(/</g, '&lt;')}</span><br>✅ सही उत्तर / Correct Answer: ${it.correctAns.replace(/</g, '&lt;')}</div>`).join('');
+}
+const q2 = s => `"${String(s).replace(/"/g, '""')}"`;
+function detailCSV() {
+  let c = 'Q.No,Question,Your Answer,Correct Answer,Status\n';
+  examData.answers.forEach((it, i) => { c += `${i + 1},${q2(it.qhi)},${q2(it.userAns)},${q2(it.correctAns)},${it.isCorrect ? 'Correct' : (it.userAns === 'Skipped' ? 'Skipped' : 'Wrong')}\n`; });
+  return c;
+}
+function fname(e) { return `CCC_MockSet6_Exam_${examData.name}_${examData.date}.${e}`; }
+function exportToExcel() {
+  let c = `${EXAM_TITLE} - Exam Results\n\nStudent Information\nName,${q2(examData.name)}\nFather Name,${q2(examData.father)}\nDate,${examData.date}\nCenter,${q2(examData.center)}\nEmail,${q2(examData.email)}\n\n`;
+  c += `Result Summary\nTotal Questions,${examData.total}\nCorrect,${examData.correct}\nWrong,${examData.wrong}\nSkipped,${examData.skipped}\nPercentage,${examData.percentage}%\nTime Taken,${examData.timeTaken}\n\nDetailed Answers\n` + detailCSV();
+  downloadFile('\uFEFF' + c, 'text/csv;charset=utf-8', fname('csv'));
+}
+function exportToPDF() {
+  let t = `${EXAM_TITLE.toUpperCase()} - EXAM RESULTS\n\nName: ${examData.name}\nFather: ${examData.father}\nDate: ${examData.date}\nCenter: ${examData.center}\n\nScore: ${examData.correct}/${examData.total} (${examData.percentage}%)\nCorrect: ${examData.correct} | Wrong: ${examData.wrong} | Skipped: ${examData.skipped}\nTime: ${examData.timeTaken}\n\nDETAILED ANSWERS:\n`;
+  examData.answers.forEach((it, i) => { t += `Q${i + 1}: ${it.isCorrect ? '✓' : '✗'} ${it.qhi}\n   Your: ${it.userAns} | Correct: ${it.correctAns}\n\n`; });
+  downloadFile(t, 'text/plain;charset=utf-8', fname('txt'));
+}
+function exportToCSV() { downloadFile('\uFEFF' + detailCSV(), 'text/csv;charset=utf-8', fname('csv')); }
+function downloadFile(content, mime, filename) {
+  const url = URL.createObjectURL(new Blob([content], { type: mime }));
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+/* ===== EmailJS settings (student ko styled mail bhejne ke liye) — emailjs.com se free account banakar teeno value yahan daalo ===== */
+const EMAILJS = { publicKey: "", serviceId: "", templateId: "" };
+
+const emailjsReady = () => !!(EMAILJS.publicKey && EMAILJS.serviceId && EMAILJS.templateId);
+const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.toLowerCase() !== EMAIL_TO.toLowerCase();
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function buildStudentHTML(d, passed) {
+  const I = INSTITUTE;
+  const msg = passed
+    ? 'बधाई हो! आपने बहुत अच्छा प्रदर्शन किया। CCC परीक्षा के लिए रोज़ अभ्यास करते रहें और अपने लक्ष्य की ओर बढ़ते रहें।<br><i>Congratulations! Keep practicing daily and keep moving towards your goal.</i>'
+    : 'निराश न हों! थोड़ी और मेहनत और रोज़ाना अभ्यास से आप ज़रूर सफल होंगे। गलत प्रश्नों को दोबारा पढ़ें और फिर से टेस्ट दें।<br><i>Don\'t be disheartened! A little more practice and you will succeed. Revise and retake the test.</i>';
+  const color = passed ? '#1e7e46' : '#b03a2e', bg = passed ? '#e6f7ee' : '#fdecea';
+  return `<div style="font-family:Segoe UI,Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #e0d8f0;border-radius:12px;overflow:hidden">
+<div style="background:#2d1b69;color:#fff;text-align:center;padding:22px 16px"><div style="font-size:22px;font-weight:700">🏛️ ${esc(I.name)}</div><div style="font-size:14px;margin-top:6px;color:#ffe2cf">${esc(EXAM_TITLE)} — परिणाम / Result</div></div>
+<div style="padding:22px 20px;color:#1a1a2e;font-size:15px;line-height:1.6">
+<p>प्रिय <b>${esc(d.name)}</b> / Dear <b>${esc(d.name)}</b>,</p>
+<div style="background:${bg};border:1px solid ${color};color:${color};border-radius:10px;text-align:center;padding:14px;margin:14px 0;font-size:18px;font-weight:700">${d.correct} / ${d.total} (${d.percentage}%) — ${passed ? 'PASS ✅' : 'FAIL ❌'}</div>
+<table style="width:100%;font-size:14px;border-collapse:collapse">
+<tr><td style="padding:4px 0">👨 पिता / Father</td><td><b>${esc(d.father)}</b></td></tr>
+<tr><td style="padding:4px 0">📅 Date</td><td><b>${esc(d.date)}</b></td></tr>
+<tr><td style="padding:4px 0">✅ सही / Correct</td><td><b>${d.correct}</b></td></tr>
+<tr><td style="padding:4px 0">❌ गलत / Wrong</td><td><b>${d.wrong}</b></td></tr>
+<tr><td style="padding:4px 0">⏭️ छोड़े / Skipped</td><td><b>${d.skipped}</b></td></tr>
+<tr><td style="padding:4px 0">⏱️ समय / Time</td><td><b>${esc(d.timeTaken)}</b></td></tr></table>
+<p style="margin-top:16px">${msg}</p></div>
+<div style="background:#fff6ef;border-top:2px solid #ff6b1a;padding:18px 20px;font-size:14px;line-height:1.8;color:#2d1b69">
+<div style="font-size:17px;font-weight:700">🏛️ ${esc(I.name)}</div>
+<div>${esc(I.tagline)}</div>
+<div>👤 <b>Director:</b> ${esc(I.director)}</div>
+<div>📞 <b>Mobile:</b> <a href="tel:${esc(I.mobile)}">${esc(I.mobile)}</a></div>
+<div>📧 <b>Email:</b> <a href="mailto:${esc(I.email)}">${esc(I.email)}</a></div>
+${I.website ? `<div>🌐 <b>Website:</b> <a href="${esc(I.website)}">${esc(I.website)}</a></div>` : ''}
+<div>📍 <b>Address:</b> ${esc(I.address)}</div>
+<div style="margin-top:10px;font-weight:700;color:#d9520a">अपने दोस्तों को भी बताएं — आज ही NEXA में Admission लें! / Join NEXA today!</div></div></div>`;
+}
+
+function sendStudentEmail(d, passed) {
+  const el = document.getElementById('studentMailStatus');
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email);
+  if (!ok) { el.textContent = ''; return; }
+  if (!emailjsReady()) return; // EmailJS set nahi hai: _cc fallback sendResultEmail me chalta hai
+  el.textContent = '📤 आपके ईमेल पर परिणाम भेजा जा रहा है... / Sending result to your email...';
+  fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      service_id: EMAILJS.serviceId, template_id: EMAILJS.templateId, user_id: EMAILJS.publicKey,
+      template_params: {
+        to_email: d.email,
+        subject: `${INSTITUTE.name} | ${EXAM_TITLE} Result - ${d.name} | ${d.percentage}%`,
+        message_html: buildStudentHTML(d, passed),
+        from_name: INSTITUTE.name, reply_to: INSTITUTE.email, student_name: d.name
+      }
+    })
+  }).then(r => r.text().then(t => { if (!r.ok) throw new Error(t || r.status); }))
+    .then(() => { el.innerHTML = `✅ परिणाम आपके ईमेल <b>${esc(d.email)}</b> पर भेज दिया गया है (Spam folder भी देखें) / Result sent to your email.`; })
+    .catch(err => { console.error('EmailJS:', err); el.textContent = `⚠️ आपके ईमेल पर परिणाम नहीं जा सका (${String((err && err.message) || err)})`; });
+}
+
+/* ===== Result email (institute + student CC) — Internet exam wala tested method ===== */
+function sendResultEmail() {
+  const d = examData, passed = d.percentage >= 50, status = passed ? 'PASS' : 'FAIL';
+  const subject = `CCC Mock Set 6 Exam Result - ${d.name} | ${status} | ${d.percentage}%`;
+  const base = {
+    _subject: subject, _captcha: 'false', _template: 'table',
+    'Student Name': d.name, 'Father Name': d.father,
+    'Exam Date': d.date, 'Exam Center': d.center, 'Student Email': d.email,
+    'Score': `${d.correct} / ${d.total}`, 'Percentage': d.percentage + '%', 'Status': status,
+    'Correct': d.correct, 'Wrong': d.wrong, 'Skipped': d.skipped, 'Time Taken': d.timeTaken
+  };
+  const wantCC = validEmail(d.email) && !emailjsReady();
+  const I = INSTITUTE;
+  const ccExtra = {
+    _cc: d.email,
+    'Message for Student': passed
+      ? 'बधाई हो! आपने बहुत अच्छा प्रदर्शन किया। रोज़ अभ्यास करते रहें। / Congratulations! Keep practicing daily.'
+      : 'निराश न हों! थोड़ी और मेहनत से आप ज़रूर सफल होंगे। फिर से टेस्ट दें। / Do not be disheartened! Practice more and retake the test.',
+    'NEXA Computer Institute': I.tagline, 'Director': I.director,
+    'Contact Mobile': I.mobile, 'Contact Email': I.email,
+    'Website': I.website || '', 'Address': I.address,
+    'Admission': 'अपने दोस्तों को भी बताएं — आज ही NEXA में Admission लें! / Join NEXA today!'
+  };
+  const el = document.getElementById('emailStatus');
+  el.textContent = '📤 परिणाम ईमेल हो रहा है... / Sending result email...';
+
+  // ek baar bhejta hai; network error par 1 baar dobara try karta hai
+  const post = (data, retry = 1) =>
+    fetch('https://formsubmit.co/ajax/' + EMAIL_TO, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(r => r.text().then(t => {
+      let j = {}; try { j = JSON.parse(t); } catch (e) {}
+      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || ('HTTP ' + r.status));
+      return j;
+    })).catch(err => {
+      if (retry > 0) return new Promise(res => setTimeout(res, 1500)).then(() => post(data, retry - 1));
+      throw err;
+    });
+
+  // pehle student CC ke saath; fail ho to bina CC ke institute ko zaroor bhejo
+  const run = wantCC
+    ? post({ ...base, ...ccExtra }, 0).then(() => true).catch(() => post(base).then(() => false))
+    : post(base).then(() => false);
+
+  run.then(ccOk => {
+    el.innerHTML = `✅ परिणाम सफलतापूर्वक ईमेल कर दिया गया: <b>${EMAIL_TO}</b> / Result emailed successfully.`;
+    if (wantCC) {
+      document.getElementById('studentMailStatus').innerHTML = ccOk
+        ? `✅ परिणाम की copy आपके ईमेल <b>${esc(d.email)}</b> पर भी भेज दी गई है (Spam folder भी देखें) / Copy sent to your email.`
+        : `ℹ️ परिणाम NEXA Institute को भेज दिया गया है। (आपके ईमेल पर copy नहीं जा सकी।)`;
+    }
+  }).catch(err => {
+    console.error('FormSubmit:', err);
+    const body = encodeURIComponent(`Student: ${d.name}\nFather: ${d.father}\nDate: ${d.date}\nCenter: ${d.center}\nScore: ${d.correct}/${d.total} (${d.percentage}%)\nStatus: ${status}\nTime: ${d.timeTaken}`);
+    const mailLink = `<a href="mailto:${EMAIL_TO}?subject=${encodeURIComponent(subject)}&body=${body}">📧 यहाँ क्लिक करके ईमेल करें / Click here to email result</a>`;
+    // fetch block ho gaya (CORS / adblock / network): normal HTML form se bhejne ki koshish (CORS ki zarurat nahi)
+    el.textContent = '📤 दूसरे तरीके से भेजा जा रहा है... / Trying backup method...';
+    formFallback(base).then(() => {
+      el.innerHTML = `✅ परिणाम NEXA Institute को भेज दिया गया है (backup method)। कृपया ${EMAIL_TO} का Inbox/Spam देखें। अगर न मिले तो: ${mailLink}`;
+    }).catch(() => {
+      el.innerHTML = `⚠️ ऑटो-ईमेल नहीं जा सका (${esc((err && err.message) || err)})। ${mailLink}`;
+    });
+  });
+  sendStudentEmail(d, passed);
+}
+
+// Backup: hidden iframe + normal form POST (browser CORS check nahi lagata)
+function formFallback(data) {
+  return new Promise((resolve, reject) => {
+    try {
+      const name = 'fsframe' + Date.now();
+      const fr = document.createElement('iframe');
+      fr.name = name; fr.style.display = 'none'; document.body.appendChild(fr);
+      const form = document.createElement('form');
+      form.method = 'POST'; form.action = 'https://formsubmit.co/' + EMAIL_TO;
+      form.target = name; form.acceptCharset = 'UTF-8'; form.style.display = 'none';
+      Object.keys(data).forEach(k => {
+        const i = document.createElement('input');
+        i.type = 'hidden'; i.name = k; i.value = data[k]; form.appendChild(i);
+      });
+      document.body.appendChild(form);
+      form.submit();
+      setTimeout(() => { form.remove(); resolve(); }, 4000);
+    } catch (e) { reject(e); }
+  });
+}
+function restartQuiz() { if (confirm('क्या आप दोबारा शुरू करना चाहते हैं? पूरी प्रगति मिट जाएगी।\nRestart? All progress will be lost.')) location.reload(); }
+</script></body></html>
