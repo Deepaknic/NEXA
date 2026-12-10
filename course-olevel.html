@@ -3,328 +3,384 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NIELIT O Level | NEXA Computer Institute</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>O Level Course | NEXA Computer Institute - NIELIT Certified</title>
+<meta name="description" content="NIELIT O Level Course Complete Guide - Syllabus, Exam Pattern, Notes, MCQs, Practice Sets. NEXA Farrukhabad & Kannauj.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-:root {
-  --primary: #2563eb; --primary-dark: #1d4ed8; --secondary: #f59e0b; --accent: #06b6d4;
-  --success: #10b981; --danger: #ef4444; --dark: #0f172a; --text: #1e293b;
-  --text-muted: #64748b; --light: #f8fafc; --white: #ffffff; --border: #e2e8f0;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  font-family: 'Inter', sans-serif; color: var(--text);
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 25%, #f5f3ff 50%, #ecfdf5 75%, #f0f9ff 100%);
-  background-size: 400% 400%; animation: gradientShift 15s ease infinite;
-  min-height: 100vh; overflow-x: hidden;
-}
-@keyframes gradientShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
-
-/* Digital Grid Background */
-.digital-bg {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  z-index: 0; pointer-events: none; overflow: hidden;
-}
-.digital-grid {
-  position: absolute; width: 200%; height: 200%;
-  background-image:
-    linear-gradient(rgba(37,99,235,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37,99,235,0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
-  animation: gridMove 20s linear infinite;
-}
-@keyframes gridMove { 0%{transform:translate(0,0)} 100%{transform:translate(-50px,-50px)} }
-.floating-orb {
-  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35;
-  animation: orbFloat 8s ease-in-out infinite;
-}
-.orb-1 { width: 400px; height: 400px; background: linear-gradient(135deg, #3b82f6, #06b6d4); top: -10%; left: -5%; animation-delay: 0s; }
-.orb-2 { width: 350px; height: 350px; background: linear-gradient(135deg, #8b5cf6, #ec4899); bottom: 10%; right: -5%; animation-delay: 2s; }
-@keyframes orbFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-30px) scale(1.1)} }
-
-/* Navbar */
-.navbar {
-  position: sticky; top: 0; left: 0; width: 100%; padding: 0.8rem 5%;
-  display: flex; justify-content: space-between; align-items: center; z-index: 999;
-  background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(226,232,240,0.6);
-}
-.logo {
-  font-family: 'Rajdhani', sans-serif; font-size: 1.9rem; font-weight: 700;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  letter-spacing: 1px; display: flex; align-items: center; gap: 0.6rem; text-decoration: none;
-}
-.logo-icon {
-  width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  border-radius: 12px; display: flex; align-items: center; justify-content: center;
-  font-size: 1.4rem; color: #fff; box-shadow: 0 4px 15px rgba(37,99,235,0.3);
-}
-.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
-.nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.92rem; transition: all 0.3s; }
-.nav-links a:hover { color: var(--primary); }
-.nav-btn {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff !important;
-  padding: 0.55rem 1.4rem; border-radius: 50px; font-weight: 600; font-size: 0.85rem;
-  box-shadow: 0 4px 15px rgba(37,99,235,0.3); transition: all 0.3s; text-decoration: none;
-}
-.nav-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,99,235,0.4); }
-
-/* Course Hero */
-.course-hero {
-  padding: 4rem 5% 3rem; position: relative; z-index: 1;
-}
-.course-hero-container {
-  max-width: 1100px; margin: 0 auto;
-  background: rgba(255,255,255,0.92); border: 1px solid var(--border); border-radius: 24px;
-  padding: 3rem; backdrop-filter: blur(10px); box-shadow: 0 20px 50px rgba(0,0,0,0.06);
-}
-.course-badge {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.4rem 1rem; background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(6,182,212,0.1));
-  border: 1.5px solid var(--primary); border-radius: 50px;
-  font-size: 0.8rem; color: var(--primary); font-weight: 600; margin-bottom: 1.2rem;
-}
-.course-hero h1 {
-  font-family: 'Rajdhani', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  font-weight: 700; color: var(--dark); margin-bottom: 1rem;
-}
-.course-hero p {
-  color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;
-}
-.course-meta {
-  display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
-}
-.course-meta span {
-  padding: 0.4rem 1rem; background: var(--light); border-radius: 8px;
-  font-size: 0.85rem; color: var(--text-muted); border: 1px solid var(--border); font-weight: 500;
-}
-.btn {
-  padding: 0.95rem 2rem; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
-  cursor: pointer; transition: all 0.3s ease; text-decoration: none;
-  display: inline-flex; align-items: center; gap: 0.5rem; border: none;
-}
-.btn-primary {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;
-  box-shadow: 0 10px 35px rgba(37,99,235,0.35);
-}
-.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(37,99,235,0.45); }
-.btn-whatsapp {
-  background: linear-gradient(135deg, #25D366, #128C7E); color: white;
-  box-shadow: 0 10px 35px rgba(37,211,102,0.3);
-}
-.btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(37,211,102,0.4); }
-.btn-outline {
-  background: transparent; color: var(--primary); border: 2px solid var(--primary);
-}
-.btn-outline:hover { background: var(--primary); color: #fff; transform: translateY(-3px); }
-
-/* Syllabus */
-.syllabus-section {
-  padding: 3rem 5%; position: relative; z-index: 1;
-}
-.syllabus-container {
-  max-width: 1100px; margin: 0 auto;
-  background: rgba(255,255,255,0.92); border: 1px solid var(--border); border-radius: 24px;
-  padding: 3rem; backdrop-filter: blur(10px);
-}
-.syllabus-container h2 {
-  font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; color: var(--dark); margin-bottom: 1.5rem;
-}
-.syllabus-list {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;
-}
-.syllabus-item {
-  display: flex; align-items: flex-start; gap: 1rem;
-  padding: 1.2rem; background: var(--light); border-radius: 12px;
-  border: 1px solid var(--border); transition: all 0.3s;
-}
-.syllabus-item:hover {
-  border-color: var(--primary); transform: translateX(5px);
-  box-shadow: 0 10px 25px rgba(37,99,235,0.08);
-}
-.syllabus-item i {
-  width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), var(--accent));
-  border-radius: 10px; display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 0.9rem; flex-shrink: 0;
-}
-.syllabus-item h4 { font-size: 1rem; color: var(--dark); margin-bottom: 0.3rem; }
-.syllabus-item p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
-
-/* CTA */
-.cta-section {
-  text-align: center; padding: 3rem 5% 5rem; position: relative; z-index: 1;
-}
-.cta-box {
-  max-width: 700px; margin: 0 auto; padding: 3rem 2rem;
-  background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(6,182,212,0.08));
-  border: 1px solid var(--border); border-radius: 24px;
-}
-.cta-box h2 {
-  font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; color: var(--dark); margin-bottom: 0.8rem;
-}
-.cta-box p { color: var(--text-muted); margin-bottom: 1.5rem; }
-
-/* Footer */
-.footer {
-  background: linear-gradient(135deg, #0f172a, #1e293b);
-  border-top: 1px solid rgba(255,255,255,0.05); padding: 3rem 5% 1.5rem;
-  position: relative; z-index: 1; color: #cbd5e1; text-align: center;
-}
-.footer p { color: #94a3b8; font-size: 0.9rem; line-height: 1.7; }
-.footer a { color: #60a5fa; text-decoration: none; }
-.footer-heart { color: #ef4444; }
-
-/* WhatsApp Float */
-.whatsapp-float {
-  position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px;
-  background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 1.8rem; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
-  z-index: 9999; transition: all 0.3s ease; animation: whatsappPulse 2.5s infinite;
-}
-.whatsapp-float:hover { transform: scale(1.1) translateY(-4px); }
-@keyframes whatsappPulse {
-  0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7)}
-  70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}
-  100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
-}
-
-.reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
-.reveal.active { opacity: 1; transform: translateY(0); }
-
-@media (max-width: 768px) {
-  .course-hero-container { padding: 2rem 1.5rem; }
-  .syllabus-container { padding: 2rem 1.5rem; }
-  .nav-links { display: none; }
-}
+:root{--primary:#2563eb;--pd:#1d4ed8;--accent:#06b6d4;--orange:#F26522;--navy:#0B2D6E;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--lb:#E8EEF9;--green:#10b981}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:linear-gradient(135deg,#f0f9ff,#f5f3ff,#ecfdf5,#f0f9ff);background-size:400% 400%;animation:bg 15s ease infinite;overflow-x:hidden}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+a{text-decoration:none;color:inherit}
+section[id]{scroll-margin-top:78px}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;animation:fl 8s ease-in-out infinite}
+.bgfx i:nth-child(1){width:380px;height:380px;background:linear-gradient(135deg,#3b82f6,#06b6d4);top:-8%;left:-5%}
+.bgfx i:nth-child(2){width:330px;height:330px;background:linear-gradient(135deg,#8b5cf6,#ec4899);bottom:8%;right:-5%;animation-delay:2s}
+@keyframes fl{50%{transform:translateY(-30px) scale(1.1)}}
+.soc-bar{background:linear-gradient(90deg,#405DE6,#833AB4,#E1306C,#F77737,#FCAF45);background-size:200% 200%;animation:bg 5s ease infinite;padding:6px 5%;display:flex;justify-content:center;gap:1.5rem;position:relative;z-index:999;flex-wrap:wrap}
+.soc-bar a{color:#fff;font-size:.83rem;font-weight:600;display:flex;gap:6px;align-items:center;transition:.3s}
+.soc-bar a:hover{transform:translateY(-2px)}
+nav{position:sticky;top:0;z-index:998;display:flex;justify-content:space-between;align-items:center;padding:.8rem 5%;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{display:flex;gap:.6rem;align-items:center}
+.logo b{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--pd));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;box-shadow:0 4px 15px rgba(37,99,235,.3)}
+.logo div{line-height:1.1}
+.logo strong{font-family:Rajdhani;font-size:1.7rem;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1.5px;display:block}
+.logo small{font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.links{display:flex;gap:1.6rem;list-style:none;align-items:center}
+.links a{color:var(--muted);font-weight:500;font-size:.9rem;transition:.3s}
+.links a:hover{color:var(--primary)}
+.links .nb{background:linear-gradient(135deg,var(--primary),var(--pd));color:#fff;padding:.55rem 1.3rem;border-radius:50px;font-weight:600;box-shadow:0 4px 15px rgba(37,99,235,.3)}
+.links .nb:hover{color:#fff;transform:translateY(-2px)}
+/* hero */
+.hero{position:relative;z-index:1;background:linear-gradient(135deg,var(--navy),#1e3a8a 60%,#312e81);border-bottom:4px solid var(--orange);padding:60px 5% 50px;color:#fff;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;animation:grid 20s linear infinite}
+@keyframes grid{to{background-position:40px 40px}}
+.hero-in{max-width:1200px;margin:auto;display:flex;gap:40px;align-items:center;flex-wrap:wrap;position:relative}
+.hero-l{flex:1 1 440px}
+.badge{display:inline-block;background:var(--orange);font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:5px 14px;border-radius:4px;margin-bottom:14px}
+.hero h1{font-family:Rajdhani;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin-bottom:12px}
+.hero h1 span{color:#fbbf24}
+.type{color:#67e8f9;font-weight:600;min-height:1.6em;margin-bottom:12px;font-size:1.1rem}
+.type:after{content:"|";animation:bl 1s infinite}
+@keyframes bl{50%{opacity:0}}
+.hero p{color:rgba(255,255,255,.78);line-height:1.7;max-width:520px;margin-bottom:22px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:.85rem 1.7rem;border-radius:12px;font-weight:600;font-size:.92rem;transition:.3s;border:none;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-3px)}
+.b-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 10px 30px rgba(37,211,102,.35)}
+.b-or{background:linear-gradient(135deg,var(--orange),#f59e0b);color:#fff;box-shadow:0 10px 30px rgba(242,101,34,.4)}
+.b-gl{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff}
+.hero-r{flex:0 1 380px;display:flex;justify-content:center}
+.hero-r svg{width:100%;max-width:360px;animation:lf 5s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))}
+@keyframes lf{50%{transform:translateY(-14px)}}
+.chip{position:absolute;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 12px;font-size:.78rem;font-weight:700;animation:lf 4s ease-in-out infinite}
+.stats{max-width:1200px;margin:34px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;position:relative}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px;text-align:center}
+.stat strong{display:block;font-family:Rajdhani;font-size:1.9rem;color:#fbbf24}
+.stat span{font-size:.75rem;color:rgba(255,255,255,.7)}
+/* sections */
+.sec{position:relative;z-index:1;padding:55px 5%}
+.wrap{max-width:1200px;margin:auto}
+.sh{text-align:center;margin-bottom:34px}
+.sh h2{font-family:Rajdhani;font-size:clamp(1.5rem,3vw,2rem);color:var(--navy)}
+.sh h2 span{color:var(--orange)}
+.sh p{color:var(--muted);font-size:.95rem;margin-top:6px}
+.ub{width:50px;height:4px;background:var(--orange);border-radius:2px;margin:8px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:rgba(255,255,255,.96);border:1px solid var(--border);border-radius:16px;padding:24px 20px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 35px rgba(37,99,235,.14);border-color:var(--primary)}
+.ic{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px}
+.card:hover .ic{animation:wob .6s}
+@keyframes wob{25%{transform:rotate(-10deg) scale(1.1)}75%{transform:rotate(10deg) scale(1.1)}}
+.card h5{font-size:1.1rem;color:var(--navy);margin-bottom:10px}
+.card p{font-size:.88rem;color:var(--muted);line-height:1.75;flex:1}
+.lnk{margin-top:14px;align-self:flex-start;border:2px solid var(--primary);color:var(--primary);border-radius:8px;padding:6px 15px;font-size:.8rem;font-weight:600;transition:.3s}
+.lnk:hover{background:var(--primary);color:#fff}
+.tag{background:var(--orange);color:#fff;border-radius:4px;padding:2px 8px;font-size:.74rem;font-weight:700}
+.tag.g{background:#1B5E20}.tag.n{background:var(--navy)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;position:relative}
+.step{background:#fff;border-radius:16px;padding:22px 16px;text-align:center;border:1px solid var(--border);box-shadow:0 4px 16px rgba(0,0,0,.05);transition:.3s}
+.step:hover{transform:translateY(-6px)}
+.step em{display:flex;margin:0 auto 10px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--primary));color:#fff;font:700 1.3rem Rajdhani;align-items:center;justify-content:center;font-style:normal}
+.step h6{color:var(--navy);margin-bottom:5px}
+.step p{font-size:.82rem;color:var(--muted)}
+/* exam */
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.tbl{border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06);background:#fff}
+table{width:100%;border-collapse:collapse}
+th{background:var(--navy);color:#fff;font-family:Rajdhani;padding:13px 16px;text-align:left}
+td{padding:11px 16px;font-size:.88rem;border-bottom:1px solid var(--border)}
+tr:nth-child(even) td{background:var(--lb)}
+.hbox{background:var(--lb);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;padding:12px 16px;font-size:.87rem;color:var(--navy);margin-top:12px}
+.hbox strong{color:var(--orange)}
+.gb{background:var(--lb);border-radius:14px;padding:20px;border:1px solid var(--border)}
+.gi{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:.9rem}
+.gi b{font:700 1.15rem Rajdhani;color:var(--navy);margin-right:8px}
+/* modules */
+.mod{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--border);box-shadow:0 4px 18px rgba(0,0,0,.07);transition:.3s;display:flex;flex-direction:column}
+.mod:hover{transform:translateY(-6px);box-shadow:0 14px 35px rgba(37,99,235,.16)}
+.mh{padding:20px 18px;color:#fff;position:relative;overflow:hidden}
+.mh:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);right:-30px;top:-30px}
+.mh .e{font-size:2rem;margin-bottom:6px;display:block}
+.mh small{opacity:.85;font-size:.72rem;font-weight:700;letter-spacing:1px}
+.mh h6{font-size:1.02rem;margin:3px 0 8px}
+.pill{background:rgba(255,255,255,.25);border-radius:20px;padding:3px 10px;font-size:.72rem;font-weight:700}
+.mb{padding:14px 18px 18px;flex:1;display:flex;flex-direction:column}
+.mb p{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:12px;flex:1}
+.bt{display:flex;flex-wrap:wrap;gap:6px}
+.bt a{background:var(--navy);color:#fff;border-radius:8px;padding:6px 12px;font-size:.78rem;font-weight:600;transition:.3s}
+.bt a:hover{background:var(--orange)}
+.bt a.o{background:transparent;color:var(--navy);border:2px solid var(--navy);padding:4px 11px}
+.bt a.o:hover{background:var(--navy);color:#fff}
+.bt a.n{background:linear-gradient(135deg,var(--orange),#f59e0b)}
+.m1 .mh{background:linear-gradient(135deg,#1044A6,#1565C0)}.m2 .mh{background:linear-gradient(135deg,#6A1B9A,#AD1457)}.m3 .mh{background:linear-gradient(135deg,#1B5E20,#00897B)}.m4 .mh{background:linear-gradient(135deg,#E65100,#B71C1C)}
+/* syllabus */
+.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.tools input{flex:1 1 280px;max-width:400px;padding:11px 18px;border:2px solid var(--border);border-radius:50px;font:.9rem Inter;outline:none}
+.tools input:focus{border-color:var(--primary)}
+.tools button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:50px;padding:10px 22px;font:700 .85rem Inter;cursor:pointer;transition:.3s}
+.tools button:hover{background:var(--navy);color:#fff}
+.syl{max-width:900px;margin:auto;display:flex;flex-direction:column;gap:12px}
+.si{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:.3s}
+.si.open{border-color:var(--primary);box-shadow:0 10px 30px rgba(37,99,235,.14)}
+.si.nm{display:none}
+.sh2{width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;background:none;border:none;cursor:pointer;text-align:left;font-family:Inter}
+.sn{width:46px;height:46px;border-radius:12px;color:#fff;font:700 1rem Rajdhani;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.st{flex:1;font-weight:700;color:var(--navy)}
+.st small{display:block;font-weight:500;color:var(--muted);font-size:.75rem;margin-top:2px}
+.ch{color:var(--muted);transition:.3s}.si.open .ch{transform:rotate(180deg);color:var(--primary)}
+.sb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.si.open .sb{grid-template-rows:1fr}
+.sb>div{overflow:hidden}
+.tp{list-style:none;padding:2px 18px 18px 78px;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+.tp li{font-size:.86rem;padding-left:22px;position:relative;line-height:1.55}
+.tp li:before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;left:0;top:3px;font-size:.7rem;color:var(--green)}
+.tp li.hide{display:none}
+mark{background:#fde68a;border-radius:3px}
+/* practice */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.pc{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 10px;text-align:center;transition:.3s}
+.pc:hover{transform:translateY(-5px);border-color:var(--primary);box-shadow:0 10px 28px rgba(37,99,235,.12)}
+.pn{width:42px;height:42px;margin:0 auto 8px;background:linear-gradient(135deg,var(--navy),var(--primary));color:#fff;border-radius:10px;font:700 1.3rem Rajdhani;display:flex;align-items:center;justify-content:center}
+.pc h6{font-size:.85rem;color:var(--navy)}.pc .q{font-size:.75rem;color:var(--muted);margin:3px 0 6px}
+.lv{display:inline-block;border-radius:4px;padding:2px 8px;font-size:.68rem;font-weight:700;margin-bottom:8px}
+.e1{background:#E8F5E9;color:#1B5E20}.e2{background:#FFF3E0;color:#E65100}.e3{background:#FFEBEE;color:#B71C1C}
+.pc a.s{display:block;border:2px solid var(--navy);color:var(--navy);border-radius:6px;padding:5px;font-size:.75rem;font-weight:600;transition:.3s}
+.pc a.s:hover{background:var(--navy);color:#fff}
+/* faq */
+.faq{max-width:850px;margin:auto}
+.fq{background:#fff;border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.fq summary{padding:15px 18px;font-weight:600;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.fq summary:after{content:"+";font-size:1.3rem;color:var(--orange);transition:.3s}
+.fq[open] summary:after{transform:rotate(45deg)}
+.fq p{padding:0 18px 16px;font-size:.88rem;color:var(--muted);line-height:1.7}
+/* cta, footer */
+.cta{background:linear-gradient(135deg,rgba(37,99,235,.08),rgba(6,182,212,.08));border:1px solid var(--border);border-radius:24px;padding:2.5rem 2rem;text-align:center;max-width:780px;margin:auto}
+.cta h2{font-family:Rajdhani;font-size:1.8rem;margin-bottom:8px}
+.cta p{color:var(--muted);margin-bottom:1.4rem}
+footer{position:relative;z-index:1;background:linear-gradient(135deg,#0f172a,#1e293b);padding:3rem 5% 1.5rem;color:#94a3b8}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;max-width:1200px;margin:0 auto 1.5rem}
+footer h5{font-family:Rajdhani;color:#fff;margin-bottom:12px;font-size:1.05rem}
+footer a{display:block;font-size:.88rem;margin-bottom:8px;transition:.3s}footer a:hover{color:var(--orange);padding-left:3px}
+footer p{font-size:.88rem;line-height:1.75}
+.fb{border-top:1px solid rgba(255,255,255,.08);padding-top:16px;text-align:center;font-size:.78rem;color:rgba(255,255,255,.4)}
+.wf{position:fixed;bottom:25px;right:25px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.7rem;z-index:9999;animation:pu 2.5s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 transparent}}
+#top{position:fixed;bottom:95px;right:30px;width:44px;height:44px;border-radius:50%;border:none;background:var(--navy);color:#fff;cursor:pointer;z-index:9999;opacity:0;pointer-events:none;transition:.3s}
+#top.on{opacity:1;pointer-events:auto}
+#prog{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--orange),var(--accent));z-index:10000;width:0}
+.rv{opacity:0;transform:translateY(28px);transition:all .6s ease}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.two{grid-template-columns:1fr}.links{display:none}.tp{grid-template-columns:1fr;padding-left:18px}.chip{display:none}}
 </style>
-<base target="_blank">
 </head>
 <body>
+<div id="prog"></div>
+<div class="bgfx"><i></i><i></i></div>
 
-<div class="digital-bg">
-  <div class="digital-grid"></div>
-  <div class="floating-orb orb-1"></div>
-  <div class="floating-orb orb-2"></div>
+<div class="soc-bar">
+  <a href="https://instagram.com/nexa_farrukhabad" target="_blank"><i class="fab fa-instagram"></i> @nexa_farrukhabad</a>
+  <a href="https://facebook.com/profile.php?id=61588174088495" target="_blank"><i class="fab fa-facebook-f"></i> NEXA Farrukhabad</a>
+  <a href="https://youtube.com/@learnwithnexa" target="_blank"><i class="fab fa-youtube"></i> @learnwithnexa</a>
+  <a href="https://wa.me/917696566162" target="_blank"><i class="fab fa-whatsapp"></i> 7696566162</a>
 </div>
 
-<nav class="navbar">
-  <a href="nexa_institute_website.html" class="logo">
-    <div class="logo-icon">🎓</div>
-    NEXA <span style="font-weight:500; -webkit-text-fill-color:var(--text-muted);">Institute</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="nexa_institute_website.html"><i class="fas fa-home"></i> Home</a></li>
-    <li><a href="nexa_institute_website.html#courses"><i class="fas fa-book"></i> Courses</a></li>
-    <li><a href="nexa_institute_website.html#contact"><i class="fas fa-phone"></i> Contact</a></li>
-    <li><a href="https://wa.me/917696566162" class="nav-btn"><i class="fab fa-whatsapp"></i> Enroll Now</a></li>
+<nav>
+  <a href="#" class="logo"><b><i class="fas fa-graduation-cap"></i></b><div><strong>NEXA</strong><small>Computer Institute</small></div></a>
+  <ul class="links">
+    <li><a href="#about">About</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#exam">Exam</a></li>
+    <li><a href="#syllabus">Syllabus</a></li><li><a href="#modules">Notes & MCQ</a></li><li><a href="#practice">Practice</a></li><li><a href="#faq">FAQ</a></li>
+    <li><a href="https://wa.me/917696566162" class="nb" target="_blank"><i class="fab fa-whatsapp"></i> Enroll Now</a></li>
   </ul>
 </nav>
 
-<section class="course-hero">
-  <div class="course-hero-container reveal">
-    <div class="course-badge">🏆 Govt. Diploma</div>
-    <h1>NIELIT O Level</h1>
-    <p>One-year government IT diploma with Python, Web Design, IoT, practical labs, and placement guidance. Best for government jobs and IT careers. NIELIT recognized nationwide.</p>
-    <div class="course-meta">
-      <span><i class="far fa-clock"></i> 12 Months</span>
-      <span><i class="fas fa-signal"></i> Intermediate</span>
-      <span><i class="fas fa-certificate"></i> NIELIT Govt. Diploma</span>
-      <span><i class="fas fa-chalkboard-teacher"></i> Offline / Online</span>
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-l rv">
+      <span class="badge"><i class="fas fa-certificate"></i> NIELIT Certified · NSQF Level 5</span>
+      <h1>O Level Course <span>Complete Guide</span></h1>
+      <div class="type" id="type"></div>
+      <p>Syllabus, Exam Pattern, Free Notes, Chapter-wise MCQs और Practice Sets – O Level की पूरी तैयारी एक ही जगह, बिना किसी Password के।</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://wa.me/917696566162" target="_blank" class="btn b-wa"><i class="fab fa-whatsapp"></i> Free Demo Class</a>
+        <a href="#syllabus" class="btn b-gl"><i class="fas fa-list-check"></i> Syllabus देखें</a>
+      </div>
     </div>
-    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-      <a href="https://wa.me/917696566162" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Enroll via WhatsApp</a>
-      <a href="tel:+917696566162" class="btn btn-primary"><i class="fas fa-phone"></i> Call: 7696566162</a>
-      <a href="nexa_institute_website.html" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Home</a>
-    </div>
-  </div>
-</section>
-
-<section class="syllabus-section">
-  <div class="syllabus-container reveal">
-    <h2><i class="fas fa-list-check" style="color:var(--primary);"></i> Course Syllabus</h2>
-    <div class="syllabus-list">
-      
-        <div class="syllabus-item">
-          <i class="fas fa-check"></i>
-          <div>
-            <h4>M1-R5: IT Tools</h4>
-            <p>Computer basics, OS, MS Office, internet, email</p>
-          </div>
-        </div>
-        <div class="syllabus-item">
-          <i class="fas fa-check"></i>
-          <div>
-            <h4>M2-R5: Web Design</h4>
-            <p>HTML, CSS, JavaScript, Bootstrap, web publishing</p>
-          </div>
-        </div>
-        <div class="syllabus-item">
-          <i class="fas fa-check"></i>
-          <div>
-            <h4>M3-R5: Python</h4>
-            <p>Python programming, data structures, file handling</p>
-          </div>
-        </div>
-        <div class="syllabus-item">
-          <i class="fas fa-check"></i>
-          <div>
-            <h4>M4-R5: IoT</h4>
-            <p>Internet of Things, sensors, microcontrollers, applications</p>
-          </div>
-        </div>
-        <div class="syllabus-item">
-          <i class="fas fa-check"></i>
-          <div>
-            <h4>Practical Labs</h4>
-            <p>Hands-on practical sessions for all modules</p>
-          </div>
-        </div>
-        <div class="syllabus-item">
-          <i class="fas fa-check"></i>
-          <div>
-            <h4>Mock Tests & Project</h4>
-            <p>NIELIT pattern tests and project submission</p>
-          </div>
-        </div>
+    <div class="hero-r rv" style="position:relative">
+      <span class="chip" style="top:-6px;left:0;animation-delay:.5s">🐍 Python</span>
+      <span class="chip" style="top:40px;right:-6px;animation-delay:1s">🌐 HTML/CSS</span>
+      <span class="chip" style="bottom:50px;left:-10px;animation-delay:1.5s">📡 IoT</span>
+      <span class="chip" style="bottom:0;right:10px;animation-delay:2s">💻 Networks</span>
+      <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="30" width="220" height="145" rx="12" fill="#e2e8f0"/><rect x="50" y="40" width="200" height="125" rx="6" fill="#0f172a"/>
+        <rect x="62" y="54" width="70" height="6" rx="3" fill="#06b6d4"/><rect x="62" y="70" width="110" height="6" rx="3" fill="#93c5fd"/>
+        <rect x="74" y="86" width="90" height="6" rx="3" fill="#fbbf24"/><rect x="74" y="102" width="60" height="6" rx="3" fill="#34d399"/>
+        <rect x="62" y="118" width="100" height="6" rx="3" fill="#f472b6"/><rect x="62" y="134" width="40" height="6" rx="3" fill="#06b6d4"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
+        <path d="M20 185h260l-18 30H38z" fill="#cbd5e1"/><rect x="120" y="188" width="60" height="6" rx="3" fill="#94a3b8"/>
+        <polygon points="150,6 190,22 150,38 110,22" fill="#F26522"/><rect x="132" y="28" width="36" height="8" fill="#F26522"/><line x1="190" y1="22" x2="190" y2="42" stroke="#fbbf24" stroke-width="3"/>
+      </svg>
     </div>
   </div>
-</section>
-
-<section class="cta-section">
-  <div class="cta-box reveal">
-    <h2>Start Your NIELIT O Level Journey Today!</h2>
-    <p>Limited seats available for the 2026-27 batch. Enroll now and get a free demo class!</p>
-    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-      <a href="https://wa.me/917696566162" class="btn btn-whatsapp" style="font-size:1rem; padding:1rem 2rem;"><i class="fab fa-whatsapp"></i> WhatsApp Enquiry</a>
-      <a href="tel:+919696456019" class="btn btn-primary" style="font-size:1rem; padding:1rem 2rem;"><i class="fas fa-phone"></i> Kannauj: 9696456019</a>
-    </div>
+  <div class="stats">
+    <div class="stat rv"><strong data-n="4">0</strong><span>Modules</span></div>
+    <div class="stat rv"><strong data-n="1" data-s=" Year">0</strong><span>Duration</span></div>
+    <div class="stat rv"><strong data-n="600" data-s="+">0</strong><span>MCQ Questions</span></div>
+    <div class="stat rv"><strong data-n="20" data-s="+">0</strong><span>Practice Sets</span></div>
   </div>
-</section>
+</header>
 
-<footer class="footer">
-  <p>
-    <strong style="color:#fff; font-size:1.1rem;">🎓 NEXA Computer Institute</strong><br><br>
-    📍 <strong>Main Branch:</strong> NEXA Building, Near Police Station Maudarwaja, Farrukhabad, UP — 209625<br>
-    📍 <strong>Kannauj Branch:</strong> Samdhan, Gursahaiganj, Kannauj, UP<br>
-    📞 <strong>Farrukhabad:</strong> 7696566162 | 📞 <strong>Kannauj:</strong> 9696456019<br><br>
-    Made with <span class="footer-heart">❤</span> for Farrukhabad & Kannauj | © 2026 NEXA Computer Institute
-  </p>
+<section class="sec" id="about"><div class="wrap">
+  <div class="sh rv"><h2><span>O Level</span> क्या है?</h2><div class="ub"></div><p>Eligibility, Form, Result और Certificate की पूरी जानकारी</p></div>
+  <div class="grid">
+    <div class="card rv"><div class="ic" style="background:#E8EEF9;color:#1044A6"><i class="fas fa-laptop-code"></i></div><h5>O Level Introduction</h5>
+      <p>O Level (DOEACC Foundation Level) NIELIT, Government of India द्वारा संचालित IT का Foundation Course है।<br><br><strong>Duration:</strong> 1 Year<br><strong>Modules:</strong> 4 (Theory + Practical)<br><strong>Exam:</strong> Computer Based (Online)<br><strong>Level:</strong> NSQF Level 5<br><strong>Exam:</strong> साल में 2 बार (Jan / Jul Session)</p><a href="#exam" class="lnk">Exam Pattern देखें ↓</a></div>
+    <div class="card rv"><div class="ic" style="background:#FFF3E0;color:#E65100"><i class="fas fa-user-check"></i></div><h5>Eligibility</h5>
+      <p>सामान्यतः 10+2 (किसी भी Stream से) या ITI / Polytechnic Diploma / NIELIT के कुछ पात्र Courses वाले Students O Level के लिए Apply कर सकते हैं।<br><br><span class="tag">Note:</span> Eligibility बदल सकती है, इसलिए Form भरने से पहले NIELIT की official website पर Latest Rules जरूर देखें।</p></div>
+    <div class="card rv"><div class="ic" style="background:#E8F5E9;color:#1B5E20"><i class="fas fa-file-signature"></i></div><h5>Online Form कैसे भरें?</h5>
+      <p><strong>1.</strong> NIELIT Student Portal पर जाएं<br><strong>2.</strong> Register / Login करें<br><strong>3.</strong> Apply Online → IT Literacy / Foundation → O Level<br><strong>4.</strong> Photo, Signature, Documents Upload करें<br><strong>5.</strong> Exam Centre चुनें और Fee Pay करें<br><strong>6.</strong> Submit करके Printout रखें</p></div>
+    <div class="card rv"><div class="ic" style="background:#F3E5F5;color:#6A1B9A"><i class="fas fa-chart-line"></i></div><h5>Result & Certificate</h5>
+      <p>Exam के कुछ हफ्तों बाद Result Portal पर आता है।<br><br>Student Portal → View Result → O Level → Application No. & DOB<br><br>Pass होने पर Certificate (Grade + Marks) और e-Certificate Portal से Download किया जा सकता है।</p></div>
+    <div class="card rv"><div class="ic" style="background:#E0F7FA;color:#00695C"><i class="fas fa-briefcase"></i></div><h5>O Level के फायदे</h5>
+      <p>✔ Government Jobs में Computer Qualification<br>✔ UP Police, Lekhpal, Clerk, Teacher Posts<br>✔ Bank / SSC / Railway में Computer Proficiency<br>✔ Programming, Web Design और IoT की Basic Skills<br>✔ A Level और Higher Courses की तरफ Step<br>✔ Private IT Jobs में Foundation Skill</p><a href="#syllabus" class="lnk">Preparation Start करें ↓</a></div>
+    <div class="card rv"><div class="ic" style="background:#FFF8E1;color:var(--orange)"><i class="fas fa-id-card"></i></div><h5>Admit Card & Exam Day</h5>
+      <p>Admit Card Exam से कुछ दिन पहले Portal पर आता है।<br><br>✔ Roll Number, Centre, Date & Time<br>✔ Original Photo ID साथ लाएं<br>✔ Centre पर 30–45 मिनट पहले पहुंचें<br><br><span class="tag">Tip:</span> Theory के साथ Practical की Tayyari भी पूरी रखें।</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="roadmap" style="background:rgba(255,255,255,.6)"><div class="wrap">
+  <div class="sh rv"><h2>O Level <span>Success Roadmap</span></h2><div class="ub"></div><p>इन 5 Steps में पूरी तैयारी करें</p></div>
+  <div class="tl">
+    <div class="step rv"><em>1</em><h6>Syllabus समझें</h6><p>चारों Modules के Topics देखें</p></div>
+    <div class="step rv"><em>2</em><h6>Notes पढ़ें</h6><p>Chapter-wise Free Notes</p></div>
+    <div class="step rv"><em>3</em><h6>Practical करें</h6><p>Python, HTML और Office Tools</p></div>
+    <div class="step rv"><em>4</em><h6>MCQ Practice</h6><p>Chapter-wise Online Tests</p></div>
+    <div class="step rv"><em>5</em><h6>Mock Test</h6><p>20 Full Practice Sets</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="exam"><div class="wrap">
+  <div class="sh rv"><h2><span>Exam Pattern</span> & Grade System</h2><div class="ub"></div><p>हर Module की Theory और Practical Exam</p></div>
+  <div class="two">
+    <div class="rv"><div class="tbl"><table>
+      <thead><tr><th>विवरण</th><th>जानकारी</th></tr></thead><tbody>
+      <tr><td><strong>Total Modules</strong></td><td><span class="tag">4 Modules</span></td></tr>
+      <tr><td><strong>Theory Paper</strong></td><td>हर Module का 100 Marks</td></tr>
+      <tr><td><strong>Practical</strong></td><td>हर Module का Practical Exam, 100 Marks</td></tr>
+      <tr><td><strong>Exam Mode</strong></td><td>Computer Based (Online)</td></tr>
+      <tr><td><strong>Question Type</strong></td><td>Objective (MCQ)</td></tr>
+      <tr><td><strong>Passing Criteria</strong></td><td><span class="tag n">Theory और Practical में अलग-अलग 50%</span></td></tr>
+      <tr><td><strong>Exam Sessions</strong></td><td>Year में 2 बार (Jan / Jul)</td></tr>
+      <tr><td><strong>Certificate</strong></td><td>NIELIT, Government of India</td></tr></tbody></table></div>
+      <div class="hbox"><strong>Note:</strong> Duration, Marks Division और Negative Marking जैसे Rules समय-समय पर बदल सकते हैं। Latest Details के लिए NIELIT की official website देखें।</div></div>
+    <div class="rv"><div class="gb"><h6 style="font-family:Rajdhani;font-size:1.1rem;color:var(--navy);margin-bottom:12px"><i class="fas fa-star" style="color:var(--orange)"></i> Success Tips</h6>
+      <div class="gi"><span><b>1</b> Theory + Practical दोनों जरूरी</span></div>
+      <div class="gi"><span><b>2</b> Python Programs खुद Type करें</span></div>
+      <div class="gi"><span><b>3</b> HTML Pages रोज Practice करें</span></div>
+      <div class="gi"><span><b>4</b> Previous Questions हल करें</span></div>
+      <div class="gi"><span><b>5</b> Time Management सीखें</span></div></div>
+      <div class="hbox"><strong>Target:</strong> हर Module में 70%+ लाने का लक्ष्य रखें ताकि अच्छा Grade मिले।</div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="syllabus" style="background:rgba(255,255,255,.6)"><div class="wrap">
+  <div class="sh rv"><h2>O Level <span>Complete Syllabus</span></h2><div class="ub"></div><p>Module पर Click करके Topics देखें</p></div>
+  <div class="tools rv"><input id="q" placeholder="Topic search करें (e.g. Python, HTML, MQTT)" autocomplete="off"><button id="tg"><i class="fas fa-layer-group"></i> <span>सभी Modules खोलें</span></button></div>
+  <div class="syl rv" id="sl">
+    <div class="si" id="syl-1"><button class="sh2"><span class="sn" style="background:linear-gradient(135deg,#1044A6,#1565C0)">M1</span><span class="st">💻 M1-R5: IT Tools and Network Basics<small>Computer, Office Tools, Networks, Internet</small></span><i class="fas fa-chevron-down ch"></i></button>
+      <div class="sb"><div><ul class="tp"><li>Basics of Computer & Hardware/Software</li><li>Operating System (Windows & Linux basics)</li><li>Word Processing (Writer) & Mail Merge</li><li>Spreadsheet (Calc): Formulas, Functions, Charts</li><li>Presentation (Impress): Slides, Animations</li><li>Computer Networks: LAN, MAN, WAN</li><li>Network Topologies & Devices</li><li>OSI & TCP/IP Model basics</li><li>Internet, WWW, Browsers, Search Engines</li><li>E-mail & Social Networking</li><li>Cyber Security, Virus, Firewall</li><li>Digital Payments & e-Governance</li></ul></div></div></div>
+    <div class="si" id="syl-2"><button class="sh2"><span class="sn" style="background:linear-gradient(135deg,#6A1B9A,#AD1457)">M2</span><span class="st">🌐 M2-R5: Web Designing and Publishing<small>HTML, CSS, JavaScript, Web Hosting</small></span><i class="fas fa-chevron-down ch"></i></button>
+      <div class="sb"><div><ul class="tp"><li>Introduction to Web & Web Page Design</li><li>HTML5: Tags, Lists, Links, Images</li><li>HTML Tables & Forms</li><li>CSS3: Selectors, Box Model, Colors</li><li>CSS Layout, Flexbox & Responsive Design</li><li>JavaScript Basics: Variables, Loops, Functions</li><li>DOM & Form Validation</li><li>Multimedia: Audio, Video, Graphics</li><li>Bootstrap / Frameworks basics</li><li>Domain Name, Hosting & Publishing</li><li>Content Management System (CMS) basics</li><li>Web Accessibility & SEO basics</li></ul></div></div></div>
+    <div class="si" id="syl-3"><button class="sh2"><span class="sn" style="background:linear-gradient(135deg,#1B5E20,#00897B)">M3</span><span class="st">🐍 M3-R5: Programming & Problem Solving through Python<small>Algorithms, Python Programming</small></span><i class="fas fa-chevron-down ch"></i></button>
+      <div class="sb"><div><ul class="tp"><li>Problem Solving: Algorithm & Flowchart</li><li>Introduction to Python & Installation</li><li>Variables, Data Types & Operators</li><li>Input / Output & Type Conversion</li><li>Conditional Statements (if, elif, else)</li><li>Loops: for, while, break, continue</li><li>Functions & Recursion</li><li>Strings & String Methods</li><li>List, Tuple, Set & Dictionary</li><li>File Handling</li><li>Modules & Packages</li><li>Exception Handling & OOP basics</li></ul></div></div></div>
+    <div class="si" id="syl-4"><button class="sh2"><span class="sn" style="background:linear-gradient(135deg,#E65100,#B71C1C)">M4</span><span class="st">📡 M4-R5: Internet of Things and its Applications<small>IoT, Sensors, Arduino, Raspberry Pi</small></span><i class="fas fa-chevron-down ch"></i></button>
+      <div class="sb"><div><ul class="tp"><li>Introduction to IoT & Architecture</li><li>Sensors & Actuators</li><li>Microcontrollers: Arduino basics</li><li>Raspberry Pi & Python programming</li><li>IoT Communication: Bluetooth, Wi-Fi, Zigbee</li><li>Protocols: MQTT, HTTP, CoAP</li><li>IoT Cloud Platforms & Data Analytics</li><li>Smart Home & Smart City</li><li>Agriculture, Healthcare & Industrial IoT</li><li>IoT Security & Privacy</li><li>Interfacing LED, Buzzer, Sensors</li><li>IoT Project Basics</li></ul></div></div></div>
+    <div id="se" style="display:none;text-align:center;padding:24px;color:var(--muted)"><i class="fas fa-search"></i> कोई Topic नहीं मिला।</div>
+  </div>
+  <div class="hbox" style="max-width:900px;margin:18px auto 0"><strong>Note:</strong> Syllabus Latest NIELIT Revision के अनुसार थोड़ा बदल सकता है। Official Syllabus के लिए NIELIT की official website देखें।</div>
+</div></section>
+
+<section class="sec" id="modules"><div class="wrap">
+  <div class="sh rv"><h2>Free <span>Notes</span> & MCQ Practice</h2><div class="ub"></div><p>सभी Notes बिल्कुल Free हैं – कोई Password नहीं</p></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+    <!-- LINKS: Notes / MCQ के href="#" की जगह बाद में अपना link डालें -->
+    <div class="mod m1 rv"><div class="mh"><span class="e">💻</span><small>MODULE 1</small><h6>IT Tools & Network Basics</h6><span class="pill">200 MCQs</span></div><div class="mb"><p>Computer, OS, Office Tools, Networks, Internet और Cyber Security।</p><div class="bt"><a href="#syl-1" class="o">Syllabus</a><a href="#" class="n" data-note="IT Tools & Network Basics">Notes</a><a href="#">MCQ Test</a></div></div></div>
+    <div class="mod m2 rv"><div class="mh"><span class="e">🌐</span><small>MODULE 2</small><h6>Web Designing & Publishing</h6><span class="pill">150 MCQs</span></div><div class="mb"><p>HTML5, CSS3, JavaScript, Responsive Design और Web Hosting।</p><div class="bt"><a href="#syl-2" class="o">Syllabus</a><a href="#" class="n" data-note="Web Designing & Publishing">Notes</a><a href="#">MCQ Test</a></div></div></div>
+    <div class="mod m3 rv"><div class="mh"><span class="e">🐍</span><small>MODULE 3</small><h6>Python Programming</h6><span class="pill">150 MCQs</span></div><div class="mb"><p>Algorithms, Python Basics, Functions, Data Structures, File Handling।</p><div class="bt"><a href="#syl-3" class="o">Syllabus</a><a href="#" class="n" data-note="Python Programming">Notes</a><a href="#">MCQ Test</a></div></div></div>
+    <div class="mod m4 rv"><div class="mh"><span class="e">📡</span><small>MODULE 4</small><h6>Internet of Things (IoT)</h6><span class="pill">100 MCQs</span></div><div class="mb"><p>Sensors, Arduino, Raspberry Pi, Protocols और IoT Applications।</p><div class="bt"><a href="#syl-4" class="o">Syllabus</a><a href="#" class="n" data-note="Internet of Things">Notes</a><a href="#">MCQ Test</a></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="practice" style="background:rgba(255,255,255,.6)"><div class="wrap">
+  <div class="sh rv"><h2>O Level <span>Online Practice Sets</span></h2><div class="ub"></div><p>Exam जैसा माहौल – 20 Full Mock Tests</p></div>
+  <div class="pg rv" id="pg"></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sh rv"><h2>अक्सर पूछे जाने वाले <span>सवाल</span></h2><div class="ub"></div></div>
+  <div class="faq rv">
+    <details class="fq"><summary>O Level और CCC में क्या फर्क है?</summary><p>CCC बेसिक Computer Literacy का 3 महीने का Course है, जबकि O Level 1 साल का Foundation Course है जिसमें Python Programming, Web Design और IoT जैसे गहरे Topics शामिल हैं।</p></details>
+    <details class="fq"><summary>क्या O Level के लिए Programming पहले से आनी चाहिए?</summary><p>नहीं, Python शुरुआत से सिखाई जाती है। बस रोज Practice जरूरी है।</p></details>
+    <details class="fq"><summary>क्या सभी Modules एक साथ देने होंगे?</summary><p>Student अपनी सुविधा के अनुसार Modules चुनकर अलग-अलग Sessions में भी Exam दे सकते हैं। Rules के लिए NIELIT की Website देखें।</p></details>
+    <details class="fq"><summary>क्या NEXA के Notes सच में Free हैं?</summary><p>हाँ, इस Page पर Notes और MCQ Tests के लिए कोई Password या Fee नहीं है।</p></details>
+    <details class="fq"><summary>NEXA में Admission कैसे लें?</summary><p>नीचे दिए WhatsApp या Call Button से संपर्क करें। Farrukhabad और Kannauj दोनों Branch में Admission चालू हैं।</p></details>
+  </div>
+</div></section>
+
+<section class="sec"><div class="cta rv">
+  <h2>🎓 NEXA में O Level Join करें!</h2>
+  <p>Farrukhabad & Kannauj में Expert Faculty, Practical Lab, Free Notes और Mock Tests के साथ।</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a href="https://wa.me/917696566162" target="_blank" class="btn b-wa"><i class="fab fa-whatsapp"></i> WhatsApp Enquiry</a>
+    <a href="tel:+917696566162" class="btn b-or"><i class="fas fa-phone"></i> Call: 7696566162</a>
+  </div>
+</div></section>
+
+<footer>
+  <div class="fg">
+    <div><h5>NEXA – National Expert Academy</h5><p>Smart Skills for the Digital Age. Online tests, courses और study material सबके लिए।</p></div>
+    <div><h5>Quick Links</h5><a href="#about">About O Level</a><a href="#exam">Exam Pattern</a><a href="#syllabus">Syllabus</a><a href="#modules">Notes & MCQ</a><a href="#practice">Practice Sets</a></div>
+    <div><h5>Our Courses</h5><a href="#">CCC (NIELIT)</a><a href="#">O Level</a><a href="#">A Level</a><a href="#">Web Development</a><a href="#">Python</a></div>
+    <div><h5>Contact</h5><p><strong style="color:#fff">Main Branch:</strong><br>Near Police Station Maudarwaja, Farrukhabad, UP — 209625<br>📞 7696566162</p><p style="margin-top:10px"><strong style="color:#fff">Kannauj Branch:</strong><br>Samdhan, Gursahaiganj, Kannauj, UP<br>📞 9696456019</p></div>
+  </div>
+  <div class="fb">Made with ❤️ for Farrukhabad & Kannauj | © 2026 NEXA Computer Institute</div>
 </footer>
 
-<a href="https://wa.me/917696566162" target="_blank" class="whatsapp-float">
-  <i class="fab fa-whatsapp"></i>
-</a>
+<a href="https://wa.me/917696566162" target="_blank" class="wf"><i class="fab fa-whatsapp"></i></a>
+<button id="top" onclick="scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
 
 <script>
-const revealElements = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
-}, { threshold: 0.1 });
-revealElements.forEach(el => revealObserver.observe(el));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// typing
+const words=['Python Programming सीखें','Web Designing सीखें','IoT की दुनिया समझें','NIELIT Certificate पाएं'];let wi=0,ci=0,del=false;const tp=document.getElementById('type');
+(function t(){const w=words[wi];tp.textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else{if(!del){del=true;return setTimeout(t,1400)}del=false;wi=(wi+1)%words.length}setTimeout(t,del?35:80)})();
+// counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s||'';let c=0;const st=Math.max(1,Math.ceil(n/50));const id=setInterval(()=>{c=Math.min(n,c+st);el.textContent=c+s;if(c>=n)clearInterval(id)},30)}));
+document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+// practice sets
+const lv=[['e1','Easy',50],['e2','Medium',75],['e3','Hard',100]];let h='';
+for(let i=1;i<=20;i++){const l=lv[(i-1)%3];h+=`<div class="pc"><div class="pn">${i}</div><h6>Set ${i}</h6><div class="q">${l[2]} Questions</div><span class="lv ${l[0]}">${l[1]}</span><a class="s" href="#"><i class="fas fa-play"></i> Start Test</a></div>`}
+document.getElementById('pg').innerHTML=h;
+// syllabus
+const items=[...document.querySelectorAll('.si')],tgb=document.getElementById('tg');
+const sync=()=>tgb.querySelector('span').textContent=items.every(i=>i.classList.contains('open'))?'सभी Modules बंद करें':'सभी Modules खोलें';
+items.forEach(i=>i.querySelector('.sh2').onclick=()=>{i.classList.toggle('open');sync()});
+tgb.onclick=()=>{const a=items.every(i=>i.classList.contains('open'));items.forEach(i=>i.classList.toggle('open',!a));sync()};
+const orig=new Map();document.querySelectorAll('.tp li').forEach(l=>orig.set(l,l.textContent));
+document.getElementById('q').oninput=e=>{const q=e.target.value.trim().toLowerCase();let any=false;
+items.forEach(it=>{let hit=0;it.querySelectorAll('.tp li').forEach(li=>{const t=orig.get(li),m=q&&t.toLowerCase().includes(q);li.classList.toggle('hide',!!q&&!m);li.innerHTML=m?t.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'):t;if(!q||m)hit++});
+it.classList.toggle('nm',!!q&&!hit);if(q&&hit)it.classList.add('open');else if(!q)it.classList.remove('open');if(!q||hit)any=true});
+document.getElementById('se').style.display=any?'none':'block';sync()};
+// in-page links
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href');
+if(h==='#'){if(a.classList.contains('logo'))scrollTo({top:0,behavior:'smooth'});else toast('यह Section जल्दी ही आ रहा है 🚀');return}
+const t=document.getElementById(h.slice(1));if(!t)return;if(t.classList.contains('si')){t.classList.add('open');sync()}setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),50)});
+function toast(m){let d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 22px;border-radius:50px;font-size:.85rem;font-weight:600;z-index:10001;box-shadow:0 10px 30px rgba(0,0,0,.3)';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+// progress + top button
+addEventListener('scroll',()=>{const s=document.documentElement;document.getElementById('prog').style.width=(scrollY/(s.scrollHeight-innerHeight)*100)+'%';document.getElementById('top').classList.toggle('on',scrollY>500)});
 </script>
-
 </body>
 </html>
