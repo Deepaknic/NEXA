@@ -213,6 +213,59 @@ footer p{font-size:.88rem;line-height:1.75}
 .tx{position:absolute;top:2px;right:6px;border:none;background:none;cursor:pointer;color:var(--muted);font-size:1.1rem}
 #tbtn{position:fixed;left:16px;bottom:20px;width:48px;height:48px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:1.3rem;z-index:9990;cursor:pointer;display:none;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 @media(max-width:860px){.nts{margin-left:18px}#tutor{width:64px;height:99px}.tb{left:-73px}}
+
+/* ===== unified apps panel ===== */
+.ctl{max-width:560px;margin:0 auto 26px;position:relative}
+.ctl input{width:100%;padding:13px 20px 13px 48px;border:2px solid var(--border);border-radius:50px;font:.92rem Inter;outline:none;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.05);transition:border-color .3s,box-shadow .3s}
+.ctl input:focus{border-color:var(--primary);box-shadow:0 6px 22px rgba(37,99,235,.15)}
+.ctl i{position:absolute;left:19px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1040px;margin:0 auto}
+.tab{display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(255,255,255,.85);border:2px solid var(--border);border-bottom:none;border-radius:16px 16px 0 0;cursor:pointer;text-align:left;font-family:inherit;color:var(--navy);transition:transform .25s,background .25s,box-shadow .25s}
+.tab svg{width:42px;height:42px;flex-shrink:0;transition:transform .3s}
+.tab b{display:block;font-size:.98rem}
+.tab small{display:block;font-size:.73rem;color:var(--muted);margin-top:2px}
+.tab:hover{transform:translateY(-4px);background:#fff}
+.tab:hover svg{transform:rotate(-6deg) scale(1.08)}
+.tab.on{background:var(--c);border-color:var(--c);color:#fff;padding-top:18px;box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+.tab.on small{color:rgba(255,255,255,.85)}
+.panel{--c:#2B579A;--d:#1F3F78;max-width:1040px;margin:0 auto;background:#fff;border:2px solid var(--c);border-radius:0 0 20px 20px;overflow:hidden;box-shadow:0 18px 50px rgba(11,45,110,.14)}
+.panel>*{animation:swap .45s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}}
+.ph{display:flex;align-items:center;gap:18px;padding:22px 28px;color:#fff;background:linear-gradient(135deg,var(--d),var(--c));position:relative;overflow:hidden}
+.ph:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1);right:-50px;top:-70px}
+.ph svg{width:64px;height:64px;flex-shrink:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));animation:bob 4s ease-in-out infinite}
+.ph small{opacity:.8;font-size:.72rem;font-weight:700;letter-spacing:1px}
+.ph h3{font-family:Rajdhani;font-size:1.6rem;line-height:1.15}
+.ph p{font-size:.85rem;opacity:.85;margin-top:2px}
+.pst{margin-left:auto;display:flex;gap:10px;position:relative;z-index:1}
+.pst span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:8px 16px;text-align:center;font-size:.72rem}
+.pst b{display:block;font:700 1.35rem Rajdhani}
+.pb{display:grid;grid-template-columns:1.05fr 1fr}
+.pcol{padding:24px 28px}
+.pcol+.pcol{border-left:1px solid var(--border);background:#fafcff}
+.ct{display:flex;align-items:center;gap:10px;font:700 1.15rem Rajdhani;color:var(--navy);margin-bottom:16px}
+.ct i{color:var(--c)}
+.ct em{margin-left:auto;font:700 .72rem Inter;background:var(--lb);color:var(--primary);border-radius:20px;padding:3px 11px}
+.tl2{list-style:none;display:flex;flex-direction:column;gap:6px}
+.tl2 li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;font-size:.88rem;line-height:1.45;transition:background .2s,transform .2s;animation:li .4s both}
+.tl2 li:hover{background:var(--lb);transform:translateX(4px)}
+.tl2 b{width:26px;height:26px;border-radius:8px;background:var(--c);color:#fff;font:700 .78rem Rajdhani;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nr{display:flex;align-items:center;gap:12px;padding:11px 14px;background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:9px;transition:border-color .2s,box-shadow .2s,transform .2s;animation:li .4s both}
+.nr:hover{border-color:var(--c);box-shadow:0 6px 18px rgba(0,0,0,.08);transform:translateX(4px)}
+.nr.soon{opacity:.72}
+.fi{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.05rem}
+.fi.pptx{background:#FFF1EB;color:#D24726}.fi.pdf{background:#FDECEC;color:#C62828}
+.nt{flex:1;min-width:0}
+.nt b{display:block;font-size:.84rem;color:var(--navy);line-height:1.35}
+.nt small{font-size:.72rem;color:var(--muted)}
+.nr .dl{background:var(--c);color:#fff;border-color:var(--c);padding:6px 13px;border-radius:8px;font-size:.76rem;white-space:nowrap}
+.nr .dl:hover{filter:brightness(.88)}
+.nr .dl.soon{background:#f1f5f9;color:var(--muted);border-color:var(--border);animation:none}
+.sb2{background:var(--lb);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;padding:10px 14px;font-size:.82rem;color:var(--navy);margin-bottom:12px}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:.9rem}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 28px;background:var(--lb);font-size:.84rem;color:var(--navy)}
+.pf a{color:#128C7E;font-weight:700}
+@media(max-width:860px){.pb{grid-template-columns:1fr}.pcol+.pcol{border-left:none;border-top:1px solid var(--border)}.pst{display:none}.ph{padding:18px}.pcol{padding:18px}.pf{padding:12px 18px}.tab{flex-direction:column;text-align:center;padding:10px 6px;gap:6px}.tab small{display:none}.tab svg{width:34px;height:34px}.tab b{font-size:.78rem}}
 </style>
 </head>
 <body>
@@ -238,7 +291,7 @@ footer p{font-size:.88rem;line-height:1.75}
 <nav>
   <a href="#top" class="logo"><b><i class="fas fa-graduation-cap"></i></b><div><strong>NEXA</strong><small>Computer Institute</small></div></a>
   <ul class="links">
-    <li><a href="#about">About</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#syllabus">Syllabus & Notes</a></li><li><a href="#modules">Apps</a></li><li><a href="#practice">Practice</a></li><li><a href="#faq">FAQ</a></li>
+    <li><a href="#about">About</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#modules">Syllabus & Notes</a></li><li><a href="#practice">Practice</a></li><li><a href="#faq">FAQ</a></li>
     <li><a href="https://wa.me/917696566162" class="nb" target="_blank"><i class="fab fa-whatsapp"></i> Enroll Now</a></li>
   </ul>
 </nav>
@@ -252,7 +305,7 @@ footer p{font-size:.88rem;line-height:1.75}
       <p>MS Word, MS Excel और MS PowerPoint 2010 का Syllabus, Free Notes PDF और Practice Sets एक ही जगह, बिना किसी Password के।</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a href="https://wa.me/917696566162" target="_blank" class="btn b-wa"><i class="fab fa-whatsapp"></i> Free Demo Class</a>
-        <a href="#syllabus" class="btn b-gl"><i class="fas fa-list-check"></i> Syllabus देखें</a>
+        <a href="#modules" class="btn b-gl"><i class="fas fa-list-check"></i> Syllabus देखें</a>
       </div>
     </div>
     <div class="hero-r">
@@ -290,27 +343,13 @@ footer p{font-size:.88rem;line-height:1.75}
   <div class="hbox"><strong>Tip:</strong> हर Topic को Computer पर खुद करें। सिर्फ पढ़ने से Office नहीं आता।</div>
 </div></section>
 
-<section class="sec" id="syllabus"><div class="wrap">
-  <div class="sh"><h2>MS Office 2010 <span>Syllabus & Free Notes PDF</span></h2><div class="ub"></div><p>Application पर Click करें: Topics और Free Notes एक साथ खुलेंगे</p></div>
-  <div class="tools"><input id="q" placeholder="Topic search करें (e.g. VLOOKUP, Mail Merge)" autocomplete="off"><button id="tg"><i class="fas fa-layer-group"></i> <span>सभी खोलें</span></button></div>
-  <div class="syl" id="sl">
-    <div class="si" id="syl-1"><button class="sh2"><span class="sn"><svg><use href="#i-word"/></svg></span><span class="st">MS Word 2010<small>Document बनाना, Format करना और Print करना</small></span><i class="fas fa-chevron-down ch"></i></button>
-      <div class="sb"><div><ul class="tp"><li>Word 2010 Window, Ribbon & Backstage View</li><li>Typing, Save, Open और Print</li><li>Font, Paragraph और Page Formatting</li><li>Bullets, Numbering & Indent</li><li>Find, Replace और Spelling Check</li><li>Tables: Insert, Merge, Split, Borders</li><li>Pictures, Shapes, Clip Art & WordArt</li><li>Header, Footer & Page Numbers</li><li>Page Layout, Margins & Columns</li><li>Mail Merge (Letters, Labels)</li><li>Styles, Themes & Table of Contents</li><li>Shortcut Keys</li></ul><div class="nts" id="nt-word"></div></div></div></div>
-    <div class="si" id="syl-2"><button class="sh2"><span class="sn"><svg><use href="#i-excel"/></svg></span><span class="st">MS Excel 2010<small>Spreadsheet, Formulas, Charts और Data Analysis</small></span><i class="fas fa-chevron-down ch"></i></button>
-      <div class="sb"><div><ul class="tp"><li>Introduction to Excel 2010: Window, Workbook, Worksheet, Cell</li><li>Basic Operations & Math Functions</li><li>Logical Functions (IF, AND, OR)</li><li>Text Functions & Conditional Formatting</li><li>Merge, Cell Formatting & Data Validation</li><li>Advanced Mathematical Functions</li><li>Data Tools & Shortcut Keys</li><li>Data Cleaning</li><li>Charts & Graphs</li><li>Print Setup</li><li>Pivot Tables</li><li>Protection & Advanced Formatting</li></ul><div class="nts" id="nt-excel"></div></div></div></div>
-    <div class="si" id="syl-3"><button class="sh2"><span class="sn"><svg><use href="#i-ppt"/></svg></span><span class="st">MS PowerPoint 2010<small>Presentation Slides, Animation और Slide Show</small></span><i class="fas fa-chevron-down ch"></i></button>
-      <div class="sb"><div><ul class="tp"><li>PowerPoint Window & Views</li><li>New Slide, Layout & Themes</li><li>Text, Font & Paragraph Formatting</li><li>Pictures, Shapes & SmartArt</li><li>Tables & Charts in Slides</li><li>Audio & Video Insert करना</li><li>Slide Master</li><li>Transitions</li><li>Animations & Animation Pane</li><li>Hyperlinks & Action Buttons</li><li>Slide Show, Rehearse Timings</li><li>Print, Save as PDF & Package for CD</li></ul><div class="nts" id="nt-ppt"></div></div></div></div>
-    <div id="se" style="display:none;text-align:center;padding:24px;color:var(--muted)"><i class="fas fa-search"></i> कोई Topic नहीं मिला।</div>
-  </div>
-</div></section>
+
 
 <section class="sec alt" id="modules"><div class="wrap">
-  <div class="sh"><h2>तीन <span>Applications</span></h2><div class="ub"></div><p>Notes सीधे PDF में, कोई Password नहीं</p></div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
-    <div class="mod m1"><div class="mh"><svg><use href="#i-word"/></svg><div><small>APPLICATION 1</small><h6>MS Word 2010</h6><span class="pill">Notes PDF</span></div></div><div class="mb"><p>Document Formatting, Tables, Mail Merge और Printing।</p><div class="bt"><a href="#syl-1" class="o">Syllabus</a><a href="#syl-1" class="n">Free Notes</a></div></div></div>
-    <div class="mod m2"><div class="mh"><svg><use href="#i-excel"/></svg><div><small>APPLICATION 2</small><h6>MS Excel 2010</h6><span class="pill">Notes PDF</span></div></div><div class="mb"><p>Formulas, Functions, Charts, Filter और Pivot Table।</p><div class="bt"><a href="#syl-2" class="o">Syllabus</a><a href="#syl-2" class="n">Free Notes</a></div></div></div>
-    <div class="mod m3"><div class="mh"><svg><use href="#i-ppt"/></svg><div><small>APPLICATION 3</small><h6>MS PowerPoint 2010</h6><span class="pill">Notes PDF</span></div></div><div class="mb"><p>Slides, Animation, Transition और Slide Show।</p><div class="bt"><a href="#syl-3" class="o">Syllabus</a><a href="#syl-3" class="n">Free Notes</a></div></div></div>
-  </div>
+  <div class="sh"><h2>तीन <span>Applications</span>: Syllabus & Free Notes PDF</h2><div class="ub"></div><p>Application चुनें, Syllabus और Free Notes एक ही जगह मिलेंगे</p></div>
+  <div class="ctl"><i class="fas fa-search"></i><input id="q" placeholder="Topic search करें (e.g. VLOOKUP, Mail Merge, Animation)" autocomplete="off" aria-label="Topic search"></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="panel" id="panel"></div>
 </div></section>
 
 
@@ -342,7 +381,7 @@ footer p{font-size:.88rem;line-height:1.75}
 <footer>
   <div class="fg">
     <div><h5>NEXA – National Expert Academy</h5><p>Smart Skills for the Digital Age. Online tests, courses और study material सबके लिए।</p></div>
-    <div><h5>Quick Links</h5><a href="#about">About Office</a><a href="#syllabus">Syllabus</a><a href="#syllabus">Notes PDF</a><a href="#practice">Practice</a></div>
+    <div><h5>Quick Links</h5><a href="#about">About Office</a><a href="#modules">Syllabus & Notes</a><a href="#practice">Practice</a></div>
     <div><h5>Contact</h5><p><strong style="color:#fff">Main Branch:</strong><br>Near Police Station Maudarwaja, Farrukhabad, UP — 209625<br>📞 7696566162</p><p style="margin-top:10px"><strong style="color:#fff">Kannauj Branch:</strong><br>Samdhan, Gursahaiganj, Kannauj, UP<br>📞 9696456019</p></div>
   </div>
   <div class="fb">Made with ❤️ for Farrukhabad & Kannauj | © 2026 NEXA Computer Institute</div>
@@ -397,8 +436,6 @@ const NOTES={
  ppt:{n:'MS PowerPoint 2010',c:'p',i:'i-ppt',ch:[
   {t:'Introduction & Slides',pdf:''},{t:'Design & Themes',pdf:''},{t:'Animation & Transition',pdf:''},{t:'Slide Show & Printing',pdf:''}]}
 };
-const NID={word:'nt-word',excel:'nt-excel',ppt:'nt-ppt'};
-Object.entries(NOTES).forEach(([k,a])=>{const have=a.ch.filter(x=>x.pdf).length;document.getElementById(NID[k]).innerHTML=`<h6><span style="background:none;padding:0"><i class="fas fa-folder-open"></i> Free Notes</span><span>${have?have+' Files':'जल्द आ रहा है'}</span></h6>`+a.ch.map(x=>`<div class="ch-row"><span>${x.t}</span>${x.pdf?`<a class="dl" href="${x.pdf}" target="_blank" rel="noopener"><i class="fas fa-download"></i> ${x.pdf.toLowerCase().endsWith('.pdf')?'PDF':'PPTX'}</a>`:`<span class="dl soon">जल्द आ रहा है</span>`}</div>`).join('')});
 
 /* typing */
 const words=['MS Word सीखें','MS Excel सीखें','MS PowerPoint सीखें','Office में Expert बनें'];let wi=0,ci=0,del=false;const tp=document.getElementById('type');
@@ -409,22 +446,38 @@ const P=[['Word','var(--word)'],['Excel','var(--excel)'],['PowerPoint','var(--pp
 P.forEach(p=>{for(let i=1;i<=3;i++)h+=`<div class="pc"><div class="pn" style="background:${p[1]}">${i}</div><h6>${p[0]} Set ${i}</h6><a href="#" data-soon="1"><i class="fas fa-play"></i> Start</a></div>`});
 document.getElementById('pg').innerHTML=h;
 
-/* syllabus accordion + search */
-const items=[...document.querySelectorAll('.si')],tgb=document.getElementById('tg');
-const sync=()=>tgb.querySelector('span').textContent=items.every(i=>i.classList.contains('open'))?'सभी बंद करें':'सभी खोलें';
-items.forEach(i=>i.querySelector('.sh2').onclick=()=>{i.classList.toggle('open');sync()});
-tgb.onclick=()=>{const a=items.every(i=>i.classList.contains('open'));items.forEach(i=>i.classList.toggle('open',!a));sync()};
-const orig=new Map();document.querySelectorAll('.tp li').forEach(l=>orig.set(l,l.textContent));
-document.getElementById('q').oninput=e=>{const q=e.target.value.trim().toLowerCase();let any=false;
-items.forEach(it=>{let hit=0;it.querySelectorAll('.tp li').forEach(li=>{const t=orig.get(li),m=q&&t.toLowerCase().includes(q);li.classList.toggle('hide',!!q&&!m);li.innerHTML=m?t.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'):t;if(!q||m)hit++});
-it.classList.toggle('nm',!!q&&!hit);if(q&&hit)it.classList.add('open');else if(!q)it.classList.remove('open');if(!q||hit)any=true});
-document.getElementById('se').style.display=any?'none':'block';sync()};
-
+/* unified apps panel: syllabus + notes */
+const APPS=[
+ {k:'word',n:'MS Word 2010',c:'#2B579A',d:'#1F3F78',i:'i-word',sub:'Document बनाना, Format करना और Print करना',s:["Word 2010 Window, Ribbon & Backstage View", "Typing, Save, Open और Print", "Font, Paragraph और Page Formatting", "Bullets, Numbering & Indent", "Find, Replace और Spelling Check", "Tables: Insert, Merge, Split, Borders", "Pictures, Shapes, Clip Art & WordArt", "Header, Footer & Page Numbers", "Page Layout, Margins & Columns", "Mail Merge (Letters, Labels)", "Styles, Themes & Table of Contents", "Shortcut Keys"]},
+ {k:'excel',n:'MS Excel 2010',c:'#217346',d:'#14502F',i:'i-excel',sub:'Spreadsheet, Formulas, Charts और Data Analysis',s:["Introduction to Excel 2010: Window, Workbook, Worksheet, Cell", "Basic Operations & Math Functions", "Logical Functions (IF, AND, OR)", "Text Functions & Conditional Formatting", "Merge, Cell Formatting & Data Validation", "Advanced Mathematical Functions", "Data Tools & Shortcut Keys", "Data Cleaning", "Charts & Graphs", "Print Setup", "Pivot Tables", "Protection & Advanced Formatting"]},
+ {k:'ppt',n:'MS PowerPoint 2010',c:'#D24726',d:'#A8381C',i:'i-ppt',sub:'Presentation Slides, Animation और Slide Show',s:["PowerPoint Window & Views", "New Slide, Layout & Themes", "Text, Font & Paragraph Formatting", "Pictures, Shapes & SmartArt", "Tables & Charts in Slides", "Audio & Video Insert करना", "Slide Master", "Transitions", "Animations & Animation Pane", "Hyperlinks & Action Buttons", "Slide Show, Rehearse Timings", "Print, Save as PDF & Package for CD"]}];
+let cur='word',qv='';
+const $=id=>document.getElementById(id);
+const esc=t=>t.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const hits=a=>a.s.filter(t=>!qv||t.toLowerCase().includes(qv));
+const nCount=a=>NOTES[a.k].ch.filter(x=>x.pdf).length;
+function renderTabs(){$('tabs').innerHTML=APPS.map(a=>`<button class="tab${a.k===cur?' on':''}" role="tab" aria-selected="${a.k===cur}" data-k="${a.k}" style="--c:${a.c}"><svg><use href="#${a.i}"/></svg><span><b>${a.n}</b><small>${qv?hits(a).length+' Topics मिले':a.s.length+' Topics · '+(nCount(a)?nCount(a)+' Notes':'Notes जल्द')}</small></span></button>`).join('')}
+function renderPanel(){
+ const a=APPS.find(x=>x.k===cur),N=NOTES[a.k].ch,nt=nCount(a),h=hits(a),P=$('panel');
+ const rx=qv?new RegExp('('+qv.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'):null;
+ P.style.setProperty('--c',a.c);P.style.setProperty('--d',a.d);
+ P.innerHTML=`<div class="ph"><svg><use href="#${a.i}"/></svg><div><small>APPLICATION ${APPS.indexOf(a)+1}</small><h3>${a.n}</h3><p>${a.sub}</p></div><div class="pst"><span><b>${a.s.length}</b>Topics</span><span><b>${N.length}</b>Chapters</span><span><b>${nt}</b>Notes Ready</span></div></div>`+
+ `<div class="pb"><div class="pcol"><div class="ct"><i class="fas fa-list-check"></i> Syllabus<em>${qv?h.length+' / '+a.s.length:a.s.length+' Topics'}</em></div>`+
+ (h.length?`<ol class="tl2">${h.map(t=>`<li style="animation-delay:${a.s.indexOf(t)*35}ms"><b>${a.s.indexOf(t)+1}</b><span>${rx?esc(t).replace(rx,'<mark>$1</mark>'):esc(t)}</span></li>`).join('')}</ol>`:`<div class="empty"><i class="fas fa-search"></i> कोई Topic नहीं मिला।</div>`)+
+ `</div><div class="pcol"><div class="ct"><i class="fas fa-file-arrow-down"></i> Free Notes PDF<em>${nt?nt+' Files':'जल्द आ रहा है'}</em></div>`+
+ (nt?'':`<div class="sb2">इस Application के Notes जल्द ही यहाँ Download के लिए उपलब्ध होंगे।</div>`)+
+ N.map((x,i)=>{const e=x.pdf&&!x.pdf.toLowerCase().endsWith('.pdf')?'pptx':'pdf';return `<div class="nr${x.pdf?'':' soon'}" style="animation-delay:${i*45}ms"><span class="fi ${e}"><i class="fas fa-file-${e==='pdf'?'pdf':'powerpoint'}"></i></span><div class="nt"><b>${x.t}</b><small>${x.pdf?(e==='pdf'?'PDF File':'PowerPoint (PPTX)'):'जल्द आ रहा है'}</small></div>${x.pdf?`<a class="dl" href="${x.pdf}" target="_blank" rel="noopener"><i class="fas fa-download"></i> Download</a>`:`<span class="dl soon">जल्द</span>`}</div>`}).join('')+
+ `</div></div><div class="pf"><span><i class="fas fa-lightbulb" style="color:var(--orange)"></i> Notes पढ़ने के साथ Computer पर खुद Practice जरूर करें।</span><a href="https://wa.me/917696566162" target="_blank"><i class="fab fa-whatsapp"></i> Doubt पूछें</a></div>`}
+function setTab(k){cur=k;renderTabs();renderPanel()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b&&b.dataset.k!==cur)setTab(b.dataset.k)});
+$('q').oninput=e=>{qv=e.target.value.trim().toLowerCase();if(qv&&!hits(APPS.find(a=>a.k===cur)).length){const f=APPS.find(a=>hits(a).length);if(f)cur=f.k}renderTabs();renderPanel()};
+setTab('word');
 /* in-page links + toast */
 function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 22px;border-radius:50px;font-size:.85rem;font-weight:600;z-index:10001';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
 if(a.dataset.soon){toast('यह Section जल्दी ही आ रहा है 🚀');return}
-const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;if(t.classList.contains('si')){t.classList.add('open');sync()}
+let id=a.getAttribute('href').slice(1);const m=/^syl-(\d)$/.exec(id);if(m){setTab(APPS[m[1]-1].k);id='modules'}
+const t=document.getElementById(id);if(!t)return;
 setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),50)});
 
 /* ===== effects JS ===== */
@@ -445,8 +498,6 @@ hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();spot.
 if(!reduce&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.card,.mod,.step,.stat').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateX(${-py*8}deg) rotateY(${px*10}deg) translateY(-6px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
 /* scroll progress */
 addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('prog').style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+'%'},{passive:true});
-/* stagger delays for syllabus rows */
-document.querySelectorAll('.tp li,.nts .ch-row').forEach((el,i,all)=>{const sib=[...el.parentElement.children];el.style.animationDelay=(sib.indexOf(el)*45)+'ms'});
 /* download confetti */
 function burst(x,y){if(reduce)return;['📄','✨','⭐','🎉','📘','📗','✨','🎓','📊','📙','⭐','🎉'].forEach(c=>{const s=document.createElement('span');s.textContent=c;s.style.cssText=`position:fixed;left:${x}px;top:${y}px;font-size:${16+Math.random()*12}px;z-index:10002;pointer-events:none`;document.body.appendChild(s);const a=Math.random()*Math.PI*2,d=60+Math.random()*90;s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-40}px) scale(.4) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>s.remove()})}
 document.addEventListener('click',e=>{const d=e.target.closest('.dl:not(.soon)');if(d){burst(e.clientX,e.clientY);window.tutorSay&&window.tutorSay('Shabaash! Notes download ho rahe hain 🎉')}});
@@ -460,11 +511,12 @@ const TIPS={
  top:['Namaste! Main NEXA Tutor hoon. Chalo MS Office seekhte hain 😊','Word, Excel aur PowerPoint, teeno yahin milenge!'],
  about:['Word se letter aur report banti hai, Excel se hisab-kitab, PowerPoint se presentation.'],
  roadmap:['Pehle Word, phir Excel, phir PowerPoint. Yahi sahi kram hai!','Roz thoda Practice karo, Office jaldi aa jayega.'],
- syllabus:['Word mein Ctrl+B Bold, Ctrl+I Italic aur Ctrl+U Underline karta hai.','Excel mein Alt+= dabane se AutoSum lag jata hai.','Excel mein F4 dabane se cell reference absolute ($A$1) ban jata hai.','PowerPoint mein F5 dabao to Slide Show shuru ho jata hai.','Kisi bhi App ko kholo, Topics ke neeche Free Notes mil jayenge!','Ctrl+S se apna kaam baar-baar Save karte raho.','Galti ho gayi? Ctrl+Z se Undo kar lo.'],
+ syllabus:['Word mein Ctrl+B Bold, Ctrl+I Italic aur Ctrl+U Underline karta hai.','Excel mein Alt+= dabane se AutoSum lag jata hai.','Excel mein F4 dabane se cell reference absolute ($A$1) ban jata hai.','PowerPoint mein F5 dabao to Slide Show shuru ho jata hai.','Application chuno, Syllabus aur Free Notes ek saath milenge!','Ctrl+S se apna kaam baar-baar Save karte raho.','Galti ho gayi? Ctrl+Z se Undo kar lo.'],
  modules:['Notes dabao, Syllabus ke saath Notes khul jayenge.'],
  practice:['Practice Sets jaldi aa rahe hain, wait karo!'],
  faq:['Koi sawal ho to WhatsApp par seedha poochh lo.']
 };
+TIPS.modules=TIPS.syllabus.concat(TIPS.modules);
 const GEN=['Ctrl+C copy aur Ctrl+V paste karta hai.','Ctrl+S dabate raho, kaam safe rahega!','Mujhe click karo, main ek nayi tip dunga 🙂'];
 function pick(){const l=(TIPS[sec]||[]).concat(Math.random()<.25?GEN:[]);let t;let n=0;do{t=l[(Math.random()*l.length)|0]||GEN[0];n++}while(t===last&&n<6);last=t;return t}
 function place(){T.style.transform=`translate(${x}px,${y}px)`}
