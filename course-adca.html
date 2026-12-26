@@ -251,6 +251,7 @@ footer p{font-size:.88rem;line-height:1.75}
 .tl2{list-style:none;display:flex;flex-direction:column;gap:6px}
 .tl2 li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;font-size:.88rem;line-height:1.45;transition:background .2s,transform .2s;animation:li .4s both}
 .tl2 li:hover{background:var(--lb);transform:translateX(4px)}
+.tl2 li.gh{font:700 1.1rem Rajdhani;color:#fff;background:var(--c);transform:none;justify-content:center}
 .tl2 b{width:26px;height:26px;border-radius:8px;background:var(--c);color:#fff;font:700 .78rem Rajdhani;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nr{display:flex;align-items:center;gap:12px;padding:11px 14px;background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:9px;transition:border-color .2s,box-shadow .2s,transform .2s;animation:li .4s both}
 .nr:hover{border-color:var(--c);box-shadow:0 6px 18px rgba(0,0,0,.08);transform:translateX(4px)}
@@ -456,7 +457,7 @@ footer p{font-size:.88rem;line-height:1.75}
 <script>
 const GH='https://raw.githubusercontent.com/Deepaknic/NEXA/main/class-notes/';
 const X=f=>GH+encodeURIComponent(f);
-const DEFAULT_PASSWORDS={"excel-intro":"nexaexcel1","excel-ex1":"nexaexcel2","excel-ex2":"nexaexcel3","excel-ex3":"nexaexcel4","excel-ex4":"nexaexcel5","excel-ex5":"nexaexcel6","excel-ex6":"nexaexcel7","excel-ex7":"nexaexcel8","excel-ex8":"nexaexcel9"};
+const DEFAULT_PASSWORDS={"excel-intro":"nexaexcel1","excel-ex1":"nexaexcel2","excel-ex2":"nexaexcel3","excel-ex3":"nexaexcel4","excel-ex4":"nexaexcel5","excel-ex5":"nexaexcel6","excel-ex6":"nexaexcel7","excel-ex7":"nexaexcel8","excel-ex8":"nexaexcel9","htmlcssjs":"LearnWithNEXA"};
 function getPasswords(){try{const v=localStorage.getItem('nexa_notes_passwords_v2');return v?JSON.parse(v):{...DEFAULT_PASSWORDS}}catch(e){return {...DEFAULT_PASSWORDS}}}
 function savePasswords(p){try{localStorage.setItem('nexa_notes_passwords_v2',JSON.stringify(p))}catch(e){}}
 const S=t=>t.split(', ');
@@ -470,8 +471,8 @@ const SUBJ=[
  {k:'internet',n:'Internet',e:'🌐',c:'#283593',d:'#1A237E',s:S('Browser, Search Engines, URL, HTTP, Downloading, Safety')},
  {k:'email',n:'E-Mail',e:'📧',c:'#C62828',d:'#B71C1C',s:S('Gmail, Compose, CC/BCC, Attachment, Signature, Etiquette')},
  {k:'os',n:'Operating System & DOS',e:'⚙️',c:'#00695C',d:'#004D40',s:S('Windows, DOS Commands, File System, Control Panel')},
- {k:'typing',n:'Typing',e:'⌨️',c:'#6A1B9A',d:'#4A148C',s:S('Hindi & English Typing, Speed Test, Remington Gail')},
- {k:'html',n:'HTML',e:'🌐',c:'#558B2F',d:'#33691E',s:S('Tags, Tables, Forms, CSS Basics, Website Structure')},
+ {k:'typing',n:'Typing (English, Kruti Dev, Mangal)',e:'⌨️',c:'#6A1B9A',d:'#4A148C',g:{0:'English Typing',9:'हिंदी Kruti Dev',19:'हिंदी Mangal (Inscript)'},note:'⌨️ <a href="course-typing.html"><b>Online Typing Practice शुरू करें →</b></a><br><i class="fas fa-lock"></i> Typing Notes की PDF password से खुलती है। Password के लिए NEXA से संपर्क करें।',s:['बैठने की मुद्रा और होम पंक्ति','ऊपर की पंक्ति (Top Row)','नीचे की पंक्ति (Bottom Row)','Shift, Capital Letters और विराम चिह्न','अंक, तारीख, पैसे और Symbols','वाक्य (Proverbs)','पत्र: Leave और Job Application','कहानियाँ','Speed Building और 30 शब्द का टेस्ट','होम पंक्ति','ऊपर की पंक्ति','नीचे की पंक्ति','Shift के अक्षर','मात्राएँ और स्वर','कठिन अक्षर: ख घ ण थ ध भ श ष','रेफ, प्र, त्र, क्ष, ज्ञ, श्र','अंक, ड़ ढ़ ॉ ऑ','वाक्य और अनुच्छेद','विशेष कुंजियाँ और Alt Codes','होम पंक्ति','ऊपर की पंक्ति','नीचे की पंक्ति','Shift + होम पंक्ति','Shift + ऊपर की पंक्ति','Shift + नीचे की पंक्ति, ँ ॉ ञ','ऋ-मात्रा और अंक','संयुक्ताक्षर और विसर्ग','Shift + अंक कुंजियाँ (ज्ञ त्र क्ष श्र)','वाक्य, अनुच्छेद और आवेदन पत्र']},
+ {k:'html',n:'HTML, CSS & JavaScript',e:'🌐',c:'#558B2F',d:'#33691E',g:{0:'HTML',22:'CSS',27:'JavaScript'},s:['HTML का परिचय','HTML Document Structure','Headings, Paragraph और Line','Text Formatting','Colors और Alignment','Lists','Nested और Description List','Links','Images','Revision Test: Bio-Data Page','Audio, Video और YouTube','Tables','Colspan और Rowspan','Table Styling','Forms का परिचय','Input Types','Radio, Checkbox, Dropdown','Form Validation','Semantic Elements','Canvas और SVG','SEO, Accessibility, Responsive','Website Hosting और HTML Project','CSS का परिचय','CSS Selectors और Properties','Box Model','Flexbox और Grid','Transition और Animation','JavaScript Basics','Functions, Events और DOM','Mini Projects']},
  {k:'tally',n:'TALLY',e:'📒',c:'#E65100',d:'#BF360C',s:S('Tally Prime, GST, Voucher, Ledger, Balance Sheet, Reports')},
  {k:'photoshop',n:'Photoshop',e:'📷',c:'#1976D2',d:'#0D47A1',s:S('Layers, Tools, Filters, Color Correction, Banner Design')},
  {k:'corel',n:'CorelDraw',e:'🎨',c:'#7B1FA2',d:'#4A148C',s:S('Vector Graphics, Logo Design, Brochure, Visiting Card')},
@@ -480,8 +481,10 @@ const SUBJ=[
  {k:'dos',n:'DOS',e:'📝',c:'#455A64',d:'#263238',s:S('DOS Commands, Batch Files, System Configuration, File Management')}];
 /* ===== NOTES: Word/PowerPoint ke chapters me pdf:'' ki jagah GitHub link daalein ===== */
 const NOTES={
+ typing:[['English Typing Notes','typing-english.pdf'],['Hindi Kruti Dev Typing Notes','typing-kritidev.pdf'],['Hindi Mangal Typing Notes','typing-mangal.pdf']].map(([t,pdf])=>({t,pdf})),
+ html:[{t:'HTML, CSS & JavaScript - Complete Notes',pdf:X('HTMLCSSJAVA.pdf'),sid:'htmlcssjs'}],
  word:['Introduction & Ribbon','Formatting','Tables','Mail Merge','Page Layout & Printing'].map(t=>({t,pdf:''})),
- excel:[['Introduction to Excel 2010','Introduction to Excel 2010.pptx','excel-intro'],['Exercise 1 - Basic Operations & Math Functions','Exercise 1.pptx','excel-ex1'],['Exercise 2 - Logical, Text & Conditional Formatting','Exercise 2.pptx','excel-ex2'],['Exercise 3 - Merge, Formatting & Data Validation','Exercise 3.pptx','excel-ex3'],['Exercise 4 - Advanced Mathematical Functions','Exercise 4.pptx','excel-ex4'],['Exercise 5 - Data Tools, Shortcuts & Data Cleaning','Exercise 5.pptx','excel-ex5'],['Exercise 6 - Charts, Graphs & Print Setup','Exercise 6.pptx','excel-ex6'],['Exercise 7 - Pivot Tables, Protection & Advanced Formatting','Exercise 7.pptx','excel-ex7'],['Exercise 8 - Definitions & Important Concepts','Exercise 8.pptx','excel-ex8']].map(([t,f,sid])=>({t,pdf:X(f),sid})),
+ excel:[['Introduction to Excel 2010','📖 Introduction to Excel 2010.pptx','excel-intro'],['Exercise 1 - Basic Operations & Math Functions','📝 Exercise 1.pptx','excel-ex1'],['Exercise 2 - Logical, Text & Conditional Formatting','📝 Exercise 2.pptx','excel-ex2'],['Exercise 3 - Merge, Formatting & Data Validation','📝 Exercise 3.pptx','excel-ex3'],['Exercise 4 - Advanced Mathematical Functions','📝 Exercise 4.pptx','excel-ex4'],['Exercise 5 - Data Tools, Shortcuts & Data Cleaning','📝 Exercise 5.pptx','excel-ex5'],['Exercise 6 - Charts, Graphs & Print Setup','📝 Exercise 6.pptx','excel-ex6'],['Exercise 7 - Pivot Tables, Protection & Advanced Formatting','📝 Exercise 7.pptx','excel-ex7'],['Exercise 8 - Definitions & Important Concepts','📝 Exercise 8.pptx','excel-ex8']].map(([t,f,sid])=>({t,pdf:X(f),sid})),
  ppt:['Introduction & Slides','Design & Themes','Animation & Transition','Slide Show & Printing'].map(t=>({t,pdf:''}))
 };
 const $=id=>document.getElementById(id);
@@ -497,8 +500,9 @@ function renderPanel(){
  P.style.setProperty('--c',a.c);P.style.setProperty('--d',a.d);
  P.innerHTML=`<div class="ph"><span class="pe">${ico(a)}</span><div><small>SUBJECT ${SUBJ.indexOf(a)+1} OF ${SUBJ.length}</small><h3>${a.n}</h3><p>1 Hour Daily Class · NEXA ADCA</p></div><div class="pst"><span><b>${a.s.length}</b>Topics</span><span><b>${nt}</b>Notes Ready</span><span><b>1 Hr</b>Daily</span></div></div>`+
  `<div class="pb"><div class="pcol"><div class="ct"><i class="fas fa-list-check"></i> Syllabus<em>${qv?h.length+' / '+a.s.length:a.s.length+' Topics'}</em></div>`+
- (h.length?`<ol class="tl2">${h.map(t=>`<li style="animation-delay:${a.s.indexOf(t)*35}ms"><b>${a.s.indexOf(t)+1}</b><span>${rx?esc(t).replace(rx,'<mark>$1</mark>'):esc(t)}</span></li>`).join('')}</ol>`:`<div class="empty"><i class="fas fa-search"></i> कोई Topic नहीं मिला।</div>`)+
+ (h.length?`<ol class="tl2">${h.map((t,j)=>{const i=a.s.indexOf(t),st=Object.keys(a.g||{}).map(Number),o=Math.max(0,...st.filter(x=>x<=i)),head=a.g&&(!j||a.s.indexOf(h[j-1])<o)?`<li class="gh">${a.g[o]}</li>`:'';return head+`<li style="animation-delay:${i*35}ms"><b>${i-o+1}</b><span>${rx?esc(t).replace(rx,'<mark>$1</mark>'):esc(t)}</span></li>`}).join('')}</ol>`:`<div class="empty"><i class="fas fa-search"></i> कोई Topic नहीं मिला।</div>`)+
  `</div><div class="pcol"><div class="ct"><i class="fas fa-file-arrow-down"></i> Class Notes<em>${nt?nt+' Files':'जल्द आ रहा है'}</em></div>`+
+ (a.note?`<div class="sb2">${a.note}</div>`:'')+
  (N.length?'':`<div class="sb2">इस Subject के Notes जल्द ही यहाँ Download के लिए उपलब्ध होंगे।</div>`)+
  (locked?`<div class="sb2"><i class="fas fa-lock"></i> ये Notes Password-Protected हैं। Password के लिए अपने Faculty से पूछें।</div>`:'')+
  N.map((x,i)=>{const e=x.pdf&&!x.pdf.toLowerCase().endsWith('.pdf')?'pptx':'pdf';const b=!x.pdf?`<span class="dl soon">जल्द</span>`:x.sid?`<button class="dl lock" data-sid="${x.sid}" data-url="${x.pdf}" data-name="${esc(x.t)}"><i class="fas fa-lock"></i> Download</button>`:`<a class="dl" href="${x.pdf}" target="_blank" rel="noopener"><i class="fas fa-download"></i> Download</a>`;return `<div class="nr${x.pdf?'':' soon'}" style="animation-delay:${i*45}ms"><span class="fi ${e}"><i class="fas fa-file-${e==='pdf'?'pdf':'powerpoint'}"></i></span><div class="nt"><b>${x.t}</b><small>${x.pdf?(e==='pdf'?'PDF File':'PowerPoint (PPTX)'):'जल्द आ रहा है'}</small></div>${b}</div>`}).join('')+
