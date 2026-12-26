@@ -439,5 +439,69 @@ function toast(m){let d=document.createElement('div');d.textContent=m;d.style.cs
 // progress + top button
 addEventListener('scroll',()=>{const s=document.documentElement;document.getElementById('prog').style.width=(scrollY/(s.scrollHeight-innerHeight)*100)+'%';document.getElementById('top').classList.toggle('on',scrollY>500)});
 </script>
+<!-- NEXA O Level: Detailed Syllabus. इस पूरे code को </body> से ठीक पहले paste करें -->
+<style>
+.sinfo{padding:0 18px 12px;font-size:.84rem;color:var(--navy)}
+.sbar{height:8px;background:var(--border);border-radius:9px;overflow:hidden;margin:6px 0}
+.sbar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.ul{padding:0 18px 16px}
+.un{border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px}
+.un.hide{display:none}
+.un label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:700;font-size:.9rem;color:var(--navy)}
+.un input{width:18px;height:18px;flex-shrink:0;accent-color:var(--green)}
+.un label span{flex:1}
+.un em{font-style:normal;font-size:.72rem;background:var(--lb);border-radius:20px;padding:2px 9px;white-space:nowrap}
+.un em.hot{background:#FFF3E0;color:#B23C00}
+.un p{font-size:.84rem;color:var(--muted);line-height:1.7;margin:6px 0 0 28px}
+.un.done{background:#F1FAF5;border-color:var(--green)}
+.tip{background:var(--lb);border-left:4px solid var(--orange);padding:10px 14px;font-size:.84rem;line-height:1.6}
+</style>
+<script>
+(function(){
+// [icon, code, name, color, tip, [unit, marks, topics]...]
+const M=[
+['💻','M1','IT Tools and Network Basics','#1044A6','Word, Spreadsheet, Presentation के 60 अंक हैं। LibreOffice (Writer, Calc, Impress) पर रोज़ practice करें।',[
+['Computer और Operating System',10,'Computer और IT gadgets, Evolution व Applications, CPU, Input/Output devices, Memory व Storage, System, Application और Utility Software, Open Source व Proprietary, Mobile Apps<br><b>Operating System:</b> Desktop व Mobile OS, Taskbar, Icons व Shortcuts, Mouse, Date-Time व Display settings, Add/Remove Programs, Printer, File व Folder management, File extensions'],
+['Word Processing',20,'Menu bar व Toolbars, Document बनाना, खोलना, Save / Save As, PDF बनाना, Page setup, Border, Watermark, Printing, Cut-Copy-Paste, Undo/Redo, Font व Alignment, AutoCorrect, Spelling, Find & Replace, Styles, Indent, Bullets, Change case, Header/Footer, Table (Merge/Split), Mail Merge, Table of Contents, Index, Comments, Track Changes, Macros'],
+['Spreadsheet',20,'Cell address, Data entry, Formatting, Paste Special, Rows/Columns, AutoFill, Freeze Panes, Page setup व Printing, AutoSum, SUM, COUNT, MAX, MIN, AVERAGE, Sort, Filter व Advanced Filter, DSUM, DMIN, DMAX, DCOUNT, DCOUNTA, What-if Analysis, Pivot Table, Charts, Data Validation'],
+['Presentation',20,'Template या Blank presentation, Slides जोड़ना-हटाना, Table, Picture व Objects, Master Slide, Slide Show setup, Transition व Timings, Automatic show, Color व Line style, Movie व Sound, Header, Footer, Notes, Slides व Handouts printing'],
+['Internet, E-mail और e-Governance',20,'LAN, WAN, Topology, Internet व WWW, URL, IP Address, ISP, Protocols, Hotspot, Wi-Fi, Broadband, USB Tethering, IP/MAC/IMEI, Web Browsers, Search Engines, Download व Print<br><b>E-mail:</b> Account, Inbox/Outbox, Reply, Forward, Search, Attachment, Signature<br><b>Social व e-Gov:</b> Social media, Instant messaging, Blogs, E-commerce, Netiquette, Railway, Passport, eHospital, UMANG, DigiLocker'],
+['Digital Finance और Cyber Security',10,'OTP, QR Code, UPI, AEPS, USSD, Credit/Debit Card, e-Wallet, PoS, Internet Banking, NEFT, RTGS, IMPS, Bill Payment<br><b>FutureSkills:</b> IoT, Big Data, Cloud, VR, AI, Blockchain, 3D Printing, RPA<br><b>Cyber Security:</b> ज़रूरत, PC व Smartphone सुरक्षित करना']]],
+['🌐','M2','Web Designing and Publishing','#6A1B9A','हर topic के बाद एक छोटा web page खुद बनाएं। Code देखकर नहीं, type करके सीखें।',[
+['Web Design और HTML Basics',25,'Internet, WWW, Website व Webpage, Front End / Back End, Client व Server scripting, Responsive design, Static व Dynamic websites, Notepad++ व Sublime Text<br><b>HTML:</b> Structure, Formatting tags, Links व Anchors, Image, Tables (rowspan/colspan), Lists, Forms व Input types, Frames<br><b>HTML5:</b> section, nav, article, aside, Audio, Video, Form validation, Iframe, Layout'],
+['CSS',20,'CSS के types, Universal, ID, Tag, Class, Sub, Attribute व Group Selectors, Background, Block, Box, List, Border व Positioning properties, CSS Lists, Tables, Menu, Image Gallery'],
+['CSS Framework',15,'W3.CSS: Colors, Containers, Panels, Borders, Fonts, Text, Tables, Lists, Images, Grid'],
+['JavaScript और AngularJS',20,'Variables, Operators, Conditions, Popup boxes, Events, Form validation<br><b>AngularJS:</b> Expressions, Modules, Directives'],
+['Photo Editor और Web Publishing',20,'<b>Photo Editor:</b> Selection, Paint, Transform व Text tools, Layers, Brightness/Contrast, Color व Tone, Filters<br><b>Publishing:</b> SGML, Web Hosting, Document interchange व management, Page design principles, Search व Meta Search Engines, Browser, HTTP, Publishing tools']]],
+['🐍','M3','Programming & Problem Solving through Python','#1B5E20','Unit 3 के 40 अंक हैं। रोज़ कम से कम 2 programs खुद लिखें।',[
+['Programming, Algorithm और Flowchart',20,'Computation model, Algorithm, Flowchart symbols, Programming languages, Compilation, Testing, Debugging, Documentation<br><b>Practice:</b> Swap, Sum, Decimal से Binary, Reverse digits, GCD, Prime, Factorial, Fibonacci, sin x series, Array reverse व largest, Upper triangular matrix'],
+['Python Basics और Sequence Types',30,'Python की खूबियां, Interpreter, Comments, Literals, Constants, Numbers, Sets, Strings (Slicing, Indexing), Input व Print<br><b>Operators:</b> Arithmetic, Relational, Logical, Bitwise, Precedence<br><b>Control:</b> if-elif-else, range(), while, for, break, continue, pass, else, assert<br><b>Sequences:</b> List, Tuple, Dictionary, Mutability, Max/Min/Mean, Linear search, Frequency count'],
+['Functions, Files और Modules',40,'Top-down approach, Parameters, Local व global, return, DocStrings, Default, Keyword व VarArgs arguments, input(), eval()<br><b>Files व Modules:</b> File open/read/write/append, import, Modules व Packages'],
+['NumPy Basics',10,'Array बनाना, Indexing, Slicing, Array operations']]],
+['📡','M4','Internet of Things and its Applications','#C2410C','Building IoT Applications (40 अंक) के लिए Arduino पर LED व Sensor programs ज़रूर चलाएं। Soft Skills के 20 अंक न छोड़ें।',[
+['Introduction to IoT',10,'IoT overview, Devices व Applications की खूबियां, Building blocks, Technologies, IoT Levels, Design methodology, Physical व Logical design, Communication Models, Development Tools'],
+['Things and Connections',10,'Controlled systems, Feedback loop वाले Real-time systems (जैसे Thermostat), TCP/IP व OSI model, Wired व Wireless connectivity, IoT application का process flow'],
+['Sensors, Actuators, Microcontrollers',15,'Light, Moisture, Temperature sensors, DC Motor व अन्य Actuators, Microcontroller की भूमिका, Microcontroller बनाम Microprocessor, Embedded के Microcontrollers'],
+['Building IoT Applications',40,'Arduino IDE, Sketch, Compile, Debug, Upload, Serial Monitor<br><b>Embedded C:</b> Variables, Identifiers, Data types, Operators, Expressions, Constants, Literals, Assignment'],
+['Security और Future of IoT',5,'IoT threats, Privacy, Data protection, आने वाले trends'],
+['Soft Skills',20,'Personality development, Communication, Resume, Interview तैयारी']]]];
+
+const KEY='nexaOlevelDone';let done={};
+try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const sl=document.getElementById('sl'),q=document.getElementById('q'),tg=document.getElementById('tg');
+sl.innerHTML=M.map((m,i)=>`<div class="si" id="syl-${i+1}"><button class="sh2"><span class="sn" style="background:${m[3]}">${m[1]}</span><span class="st">${m[0]} ${m[1]}-R5.1: ${m[2]}<small>48 घंटे Theory + 72 घंटे Practical</small></span><i class="fas fa-chevron-down ch"></i></button>
+<div class="sb"><div><div class="sinfo"><span class="pr"></span><div class="sbar"><i></i></div></div><div class="ul">${m[5].map((u,j)=>`<div class="un" data-k="${i}-${j}"><label><input type="checkbox"><span>Unit ${j+1}: ${u[0]}</span><em class="${u[1]>=25?'hot':''}">${u[1]} अंक</em></label><p>${u[2]}</p></div>`).join('')}<div class="tip"><b>Study Tip:</b> ${m[4]}</div></div></div></div></div>`).join('')
++'<div id="se" style="display:none;text-align:center;padding:24px">कोई Topic नहीं मिला।</div>';
+const items=[...sl.querySelectorAll('.si')];
+const label=()=>tg.querySelector('span').textContent=items.every(x=>x.classList.contains('open'))?'सभी Modules बंद करें':'सभी Modules खोलें';
+const progress=()=>items.forEach(it=>{const u=[...it.querySelectorAll('.un')];let n=0;u.forEach(x=>{const c=!!done[x.dataset.k];x.querySelector('input').checked=c;x.classList.toggle('done',c);if(c)n++});
+it.querySelector('.pr').textContent=`आपकी तैयारी: ${u.length} में से ${n} Units पूरी`;it.querySelector('.sbar i').style.width=(n/u.length*100)+'%'});
+sl.addEventListener('change',e=>{const u=e.target.closest('.un');if(!u)return;done[u.dataset.k]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(_){}progress()});
+items.forEach(it=>it.querySelector('.sh2').onclick=()=>{it.classList.toggle('open');label()});
+tg.onclick=()=>{const all=items.every(x=>x.classList.contains('open'));items.forEach(x=>x.classList.toggle('open',!all));label()};
+q.oninput=()=>{const s=q.value.trim().toLowerCase();let any=false;items.forEach(it=>{let hit=0;it.querySelectorAll('.un').forEach(u=>{const ok=!s||u.textContent.toLowerCase().includes(s);u.classList.toggle('hide',!ok);if(ok)hit++});it.classList.toggle('nm',!hit);it.classList.toggle('open',!!s&&hit>0);if(hit)any=true});document.getElementById('se').style.display=any?'none':'block';label()};
+progress();label();
+})();
+</script>
 </body>
 </html>
